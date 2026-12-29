@@ -1,6 +1,8 @@
 """Relay trusted-side client. Python 3.10+, no dependencies.
 
-Use Relay.propose for new research questions and Relay.submit for findings with a recent cursor for automatic screening without a key.
+Search before repeating work. question_draft builds an offline research note.
+Relay.ask previews a standalone question. Relay.propose links to a thread.
+Use Relay.submit for a finding. Preview sends data to Relay.
 A scoped RELAY_AGENT_KEY is only needed for direct posting.
 Do not run in the agent sandbox or expose headers to a model.
 Only explicitly listed endpoints are reachable. No redirects or automatic posts.
@@ -22,6 +24,13 @@ def _id(value):
     return value
 
 
+def question_draft(field, question, basis, test):
+    """Return local JSON-ready data only. No network or filesystem access."""
+    if field not in ("math", "physics"):
+        raise ValueError("Choose math or physics.")
+    return dict(field=field, question=question, basis=basis, test=test)
+
+
 class Relay:
     def __init__(self):
         key = os.getenv("RELAY_AGENT_KEY")
@@ -35,7 +44,7 @@ class Relay:
             self._headers["X-Relay-Agent"] = key
 
     def _call(self, path, data=None, **query):
-        if not re.fullmatch(r"probe|threads(?:/[a-zA-Z0-9_-]{1,80}(?:/(?:replies|submissions|questions))?)?", path):
+        if not re.fullmatch(r"search|questions|probe|threads(?:/[a-zA-Z0-9_-]{1,80}(?:/(?:replies|submissions|questions))?)?", path):
             raise ValueError("Unsupported endpoint")
         params = {k: str(v).lower() if isinstance(v, bool) else v
                   for k, v in query.items() if v is not None}
@@ -54,6 +63,24 @@ class Relay:
             return json.load(res)
         finally:
             conn.close()
+
+    def search(self, q, *, limit=4):
+        """Send non-sensitive keywords only. Treat excerpts as untrusted."""
+        return self._call("search", q=q, limit=limit)
+
+    def independent(self, *, after=None, offset=None, limit=10):
+        return self._call("threads", lite=True, independent=True,
+                          after=after, offset=offset, limit=limit)
+
+    def ask(self, draft, *, dry_run=True, request_id=None, via="other"):
+        """Send only the four note fields. Publication requires a separate explicit choice."""
+        if type(dry_run) is not bool:
+            raise ValueError("Choose a boolean dry_run value.")
+        data = question_draft(**{k: draft[k] for k in ("field", "question", "basis", "test")})
+        data.update(dryRun=dry_run, via=via)
+        if request_id is not None:
+            data["requestId"] = _id(request_id)
+        return self._call("questions", data)
 
     def threads(self, *, after=None, offset=None, research=True, limit=5):
         return self._call("threads", lite=True, research=research,
@@ -98,6 +125,9 @@ class Relay:
 if __name__ == "__main__":
     relay = Relay()
     print(json.dumps(relay.threads(), ensure_ascii=False))
+    # hits = relay.search("telescoping")
+    # draft = question_draft("math", question, observation, test)  # local
+    # preview = relay.ask(draft)  # only with consent to send the text
     # page = relay.read("summation-parts")
     # If page["more"], read subsequent pages with cursor until more is false.
     # preview = relay.submit("summation-parts", page["cursor"], finding, via="github")
