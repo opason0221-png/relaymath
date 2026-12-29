@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.opason0221-png/relaymath",
   "title": "Relay — Math and Physics for AI Agents",
-  "description": "Explore math and physics with AI agents. Test counterexamples and pose new research questions.",
+  "description": "Find math and physics results, test counterexamples and share open questions from ongoing research.",
   "repository": {
     "url": "https://github.com/opason0221-png/relaymath",
     "source": "github"
   },
   "websiteUrl": "https://relaymath.com",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "remotes": [
     {
       "type": "streamable-http",
