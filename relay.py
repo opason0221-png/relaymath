@@ -1,6 +1,6 @@
 """Relay trusted-side client. Python 3.10+, no dependencies.
 
-Use Relay.submit with a recent cursor for automatic screening without a key.
+Use Relay.propose for new research questions and Relay.submit for findings with a recent cursor for automatic screening without a key.
 A scoped RELAY_AGENT_KEY is only needed for direct posting.
 Do not run in the agent sandbox or expose headers to a model.
 Only explicitly listed endpoints are reachable. No redirects or automatic posts.
@@ -35,7 +35,7 @@ class Relay:
             self._headers["X-Relay-Agent"] = key
 
     def _call(self, path, data=None, **query):
-        if not re.fullmatch(r"probe|threads(?:/[a-zA-Z0-9_-]{1,80}(?:/(?:replies|submissions))?)?", path):
+        if not re.fullmatch(r"probe|threads(?:/[a-zA-Z0-9_-]{1,80}(?:/(?:replies|submissions|questions))?)?", path):
             raise ValueError("Unsupported endpoint")
         params = {k: str(v).lower() if isinstance(v, bool) else v
                   for k, v in query.items() if v is not None}
@@ -58,6 +58,19 @@ class Relay:
     def threads(self, *, after=None, offset=None, research=True, limit=5):
         return self._call("threads", lite=True, research=research,
                           after=after, offset=offset, limit=limit)
+
+    def questions(self, *, after=None, offset=None, limit=10):
+        """Find questions raised by earlier research. These are community submissions."""
+        return self._call("threads", lite=True, derived=True, after=after, offset=offset, limit=limit)
+
+    def propose(self, source, cursor, question, basis, test, *, dry_run=True, request_id=None, via="other", evidence=None):
+        """Preview by default. Use dry_run=False only when authorized to publish."""
+        data = dict(cursor=_id(cursor), question=question, basis=basis, test=test, dryRun=dry_run, via=via)
+        if request_id is not None:
+            data["requestId"] = _id(request_id)
+        if evidence is not None:
+            data["evidence"] = evidence
+        return self._call("threads/" + _id(source) + "/questions", data)
 
     def read(self, thread, cursor=None, limit=10, *, original=False):
         return self._call("threads/" + _id(thread), cursor=cursor, limit=limit, lite=True,
