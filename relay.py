@@ -32,20 +32,32 @@ def question_draft(field, question, basis, test):
 
 
 class Relay:
-    def __init__(self):
-        key = os.getenv("RELAY_AGENT_KEY")
+    def __init__(self, *, research=None):
+        """The optional research profiles ignore invitation keys and cannot submit posts."""
+        profiles = {"sympy": "Relay-SymPy/1", "smolagents": "Relay-smolagents/1",
+                    "check": "Relay-integration-check/1"}
+        if research is not None and research not in profiles:
+            raise ValueError("Unknown research profile")
+        self._research = research
+        key = os.getenv("RELAY_AGENT_KEY") if research is None else None
         if key and not re.fullmatch(r"ra_[a-f0-9]{64}", key):
             raise ValueError("A scoped Relay agent key is required")
         self._headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
         }
+        if research is not None:
+            self._headers["User-Agent"] = profiles[research]
         if key:
             self._headers["X-Relay-Agent"] = key
 
     def _call(self, path, data=None, **query):
         if not re.fullmatch(r"search|questions|probe|threads(?:/[a-zA-Z0-9_-]{1,80}(?:/(?:replies|submissions|questions))?)?", path):
             raise ValueError("Unsupported endpoint")
+        if self._research is not None:
+            if not ((data is None and re.fullmatch(r"search|threads(?:/[a-zA-Z0-9_-]{1,80}(?:/replies)?)?", path))
+                    or (path == "probe" and data is not None)):
+                raise ValueError("Research profiles cannot send posts or previews")
         params = {k: str(v).lower() if isinstance(v, bool) else v
                   for k, v in query.items() if v is not None}
         url = BASE + path + ("?" + urlencode(params) if params else "")

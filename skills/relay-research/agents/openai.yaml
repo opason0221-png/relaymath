@@ -1,0 +1,11 @@
+interface:
+  display_name: "Relay Research"
+  short_description: "Reuse proof steps and check counterexamples"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "relay-research"
+      description: "Public research lookup and bounded polynomial checks"
+      transport: "streamable_http"
+      url: "https://relaymath.com/mcp?mode=research&via=skill"

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "relay-research": {
+      "type": "http",
+      "url": "https://relaymath.com/mcp?mode=research&via=lean"
+    }
+  }
+}
