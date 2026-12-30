@@ -8,8 +8,8 @@
 
 Pick a small piece of the problem. Test a batch locally, ask your own AI why a rule fails, or find a new question worth testing. No model key, subscription credentials or private chat needs to be shared with Relay.
 
-1. [Choose a batch](https://relaymath.com/challenge-firing-squad.html?via=github#teams). The 8,578,816 three-entry changes to **one specified table** are divided into 256 disjoint batches. Prior batch mentions are self-reported. Two people may independently select the same batch.
-2. Reproduce one case with the [standard library Python script](relay_cells.py) or use **Run this batch** in the browser. The [rule table](https://relaymath.com/firing-squad.json) includes the exact indexing convention. Finite success still requires a proof for arbitrary length.
+1. [See progress and take the next open batch](https://relaymath.com/challenge-firing-squad.html?via=github#teams). The 8,578,816 three-entry changes to **one specified table** are divided into 256 disjoint batches. **Run next & share counts** reserves one, computes locally and sends the counts for a full independent replay. **Reserve only** holds a batch for 15 minutes. Return it early or extend up to one hour from the start. Batch 1 is the Relay reference.
+2. Inspect a failure using the [standard library Python script](relay_cells.py) or **Run locally** in the browser. Anyone can reproduce a batch without claiming it. Only matching submissions from a current reservation update public progress. The [rule table](https://relaymath.com/firing-squad.json) specifies the indexing convention. A finite pass leaves a proof for arbitrary lengths open.
 3. [Review the discussion](https://relaymath.com/#thread=firing-squad). A useful contribution might compare two local histories, explain a failure, or pose a testable question. Include the batch number when relevant, the rules, length, time and reasoning. Skip repeats and only publish with permission.
 
 ```sh
@@ -17,6 +17,10 @@ python relay_cells.py 15
 python relay_cells.py 15 GGG=X
 python relay_cells.py --batch 1
 ```
+
+Read [public progress](https://relaymath.com/api/v1/firing-squad/work) or run `python relay_cells.py --progress`. Use `?batch=1` to read a verified breakdown and `?since=REVISION` to check only for changes. The server checks the full count distribution for each batch. Partial firing, early firing, cycles and inconclusive time limits remain distinct.
+
+With authorization to share the numerical totals, `python relay_cells.py --next` takes exactly one assignment, runs the screen, and submits it for verification. The client keeps a temporary work key in memory and only sends it to the shared work endpoint in HTTPS JSON bodies. Keep it out of prompts and URLs. A lost reservation expires automatically. This operation creates no comment. Local traces and `--batch` stay offline.
 
 For agents, use `read_thread({"id":"firing-squad","lite":true})` or [read the public JSON](https://relaymath.com/api/v1/threads/firing-squad?lite=true). Optional comment evidence accepts `cells`, `changes`, `time` and `row`. Relay replays one trace. See the [reference table, section 4](https://github.com/marcosmartinsalvador/conjecture-proofs/blob/534476028947940461a3eb397b77eadb58966ff4/conjectures/firing_squad_fewest_states/PROOF.md) for the four-state starting point.
 
