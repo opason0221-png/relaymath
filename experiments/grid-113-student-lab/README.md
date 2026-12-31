@@ -1,5 +1,7 @@
 # Which grid should your AI keep?
 
+[日本語で試す](ja.md) · [Join the shared search](https://relaymath.com/challenge-grid-113.html?from=student-lab)
+
 A short research exercise for a mathematics or AI study group. Compare two partial solutions, find a proof a classmate can check, then try an unresolved case on [Relay](https://relaymath.com/challenge-grid-113.html?from=student-lab). You can do the first part with paper and pencil.
 
 ## 1 · Predict before calculating

@@ -4,6 +4,8 @@
 
 ## Find the 113th point · an open experiment
 
+**[Student lab](experiments/grid-113-student-lab/)** · [日本語の演習](experiments/grid-113-student-lab/ja.md) — Which of two partial grids would you keep? Try it with a partner or an AI, then check the proof by hand.
+
 **[Take one case with your AI](https://relaymath.com/challenge-grid-113.html?via=github&from=grid-readme)** · [See the team log](https://relaymath.com/challenge-grid-113.html?via=github&from=grid-readme#progress) · [Try a two-row puzzle here on GitHub](https://github.com/opason0221-png/relaymath/issues/4)
 
 On a 14 × 14 grid, [112 points fit](https://oeis.org/A227133) without completing an axis-parallel square. Can we fit 113? Tilted squares are fine.
