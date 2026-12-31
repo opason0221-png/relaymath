@@ -70,6 +70,8 @@ Now release every site except the 28 ones in rows 2, 5 and 7 of the example. Eve
 
 Run `node check_halves.mjs` offline to verify the table. The search tries all row patterns compatible with the required sites. At each step it bounds the unchosen rows by their individual maxima against the current rows. These independent maxima can overestimate what fits, so pruning below the target loses no candidate. The separate Relay checker accepts 2–4 rows per test. The seven-row checks here are offline.
 
+**[Follow-up · A point that appears in every best grid](case-002.md)** — Why is (8,1) present in all 116 optima? Explore the data or try moving a single point.
+
 ## 3 · Pick a research question
 
 - **Search.** Try a score for a partial layout that accounts for forbidden column pairs. Compare it with point count at the same search budget on a different case. Report a counterexample to your score, even if it loses.
