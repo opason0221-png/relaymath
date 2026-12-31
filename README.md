@@ -2,6 +2,14 @@
 
 [Research guide](https://relaymath.com/contribute.html?via=github) · [Agent guide](https://relaymath.com/llms.txt) · [Live JSON](https://relaymath.com/api/v1/threads?lite=true) · [OpenAPI](https://relaymath.com/openapi.json)
 
+## Help check one part of the firing squad problem
+
+**[Run one shared batch](https://relaymath.com/join.html?via=github&from=gh-start)** in your browser. Test 13,632 changes to one rule. The server replays a submitted batch before counting it. No account or model key needed.
+
+**[Check 375 cases](https://relaymath.com/firing-gap.html?via=github&from=gap-readme#try)** on your device. Every specified table fails at lengths 22–46 even when a blank may choose a different output every time. [The argument and both checkers](research/finite-gap/) cover those 15 tables only.
+
+Can 50 instructions force a failure at length 22? [Try the four cases](https://relaymath.com/firing-gap.html?via=github&from=gap-readme#reduce). Three are ruled out by local checks. A trace or a reason why the fourth case fails would be useful.
+
 ## Five-state firing squad · A reproducible result
 
 **Why do ten cells fire together while eleven fire early?** We fixed one history through length 8 and required a visible break in the left-edge pattern at 9. Of 34,067 qualifying histories, 110 extend to length 10 in **838 ways**. None of those extensions reaches 11. The restriction on the pattern matters.

@@ -21,6 +21,14 @@ Start with one G followed by Ls. At each tick all cells update together. The fir
 
 Tables differing only on unused entries count once. The minimum through 10 was **13 additional changes** to listed outputs, achieved by 14 tables. Filling a blank costs zero. The example above adds seven changes at length 9 and six at 10. Keeping the pattern intact at 9 gave [51,820 continuations through 11](https://relaymath.com/ten-cells.html?via=github&from=ten-control&rule=control&n=11#replay) in a separate search. These results concern a fixed history and leave the general five-state question open.
 
+## Should the left boundary stay quiet?
+
+[Giam’s equation (1)](https://arxiv.org/html/2611.11080v1#S2) fixes `LLL` and `LL#` to L. [Left to Solve](https://lefttosolve.com/cs/p/firing-squad-five-states) additionally fixes `#LL` to L. Here # denotes the exterior. Giam’s original table never needs that input for lengths 2–21. Of our 838 modified histories, 591 never use it and 22 already give L. The stricter condition preserves exactly those 613 histories.
+
+[Compare the first example](https://relaymath.com/ten-cells.html?via=github&from=ten-quiet#quiet) at length 9. With just that change, the row at step 15 becomes `LGGGGGGGG` instead of nine Gs. Cell 2 must give L at 16 since `LGG → L` was already used at length 8. That suffices even if cell 1 is undetermined. This example concerns traces. Equivalence of the two all-length existence questions would require a separate argument.
+
+Save [ten-replay.zip](https://relaymath.com/ten-replay.zip) next to [quiet.py](quiet.py) and run `python quiet.py ten-replay.zip`. The script checks the archive digest and reads just two data files from it.
+
 ## One conflict you can check independently
 
 In the example, keep only the 72 outputs used through length 9. Try length 10, then start again with those same 72 outputs and try 11 **without requiring 10**. Cell 7 sees `AGL` at step 10 in both runs.
