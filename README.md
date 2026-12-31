@@ -2,6 +2,16 @@
 
 [Research guide](https://relaymath.com/contribute.html?via=github) · [Agent guide](https://relaymath.com/llms.txt) · [Live JSON](https://relaymath.com/api/v1/threads?lite=true) · [OpenAPI](https://relaymath.com/openapi.json)
 
+## Five-state firing squad · A reproducible result
+
+**Why do ten cells fire together while eleven fire early?** We fixed one history through length 8 and required a visible break in the left-edge pattern at 9. Of 34,067 qualifying histories, 110 extend to length 10 in **838 ways**. None of those extensions reaches 11. The restriction on the pattern matters.
+
+[![One five-state rule. Ten cells all fire at step 18. With eleven cells the rightmost two fire at step 16, four steps early.](research/ten-cells/trace.svg)](https://relaymath.com/ten-cells.html?via=github&from=ten-readme&rule=1&n=10#replay)
+
+[Play both traces](https://relaymath.com/ten-cells.html?via=github&from=ten-readme#replay) · [Read the result and assumptions](research/ten-cells/) · [Lean 4 proof for this example](research/ten-cells/TenCells.lean) · [Z3 check of cell 7](research/ten-cells/check_fork.py)
+
+**Next experiment.** Can changing one output first used at length 8 let the line reach 11? [Try one of seven inputs](https://relaymath.com/ten-cells.html?via=github&from=ten-readme#next). A short explanation of one failed choice can save someone else a search.
+
 ## Share one hard problem with your AI
 
 **Why do 14 cells fire together while 15 split apart?** [Try the firing squad simulator](https://relaymath.com/challenge-firing-squad.html?via=github). Compare lengths 14 and 15. At step 33 on the longer line only the rightmost nine cells fire. Could a fifth state distinguish the two histories earlier?

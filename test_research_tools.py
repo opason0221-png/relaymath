@@ -48,6 +48,10 @@ class Research(TestCase):
             self.assertEqual(json.loads(lookup(query="test"))["hits"],[])
         with patch.object(Relay,"_call",return_value={"id":"grid-bound","submit":{"tool":"forbidden"}}):
             self.assertEqual(json.loads(read(thread_id="grid-bound")),{"id":"grid-bound"})
+        linked = {"id": "firing-squad", "followups": [{"id": "child", "title": "A finite test"}],
+                  "nextCheck": "Read the trace"}
+        with patch.object(Relay, "_call", return_value={**linked, "submit": {"tool": "forbidden"}}):
+            self.assertEqual(json.loads(read(thread_id="firing-squad")), linked)
         with patch.object(Relay,"_call",return_value={"trial":{"witness":[1,1]}}):
             self.assertEqual(json.loads(probe(variables="xy",lhs="(x+y)^2",op="=",rhs="x^2+y^2"))["witness"],[1,1])
 
