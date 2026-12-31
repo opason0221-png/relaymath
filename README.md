@@ -14,6 +14,8 @@ On a 14 × 14 grid, [112 points fit](https://oeis.org/A227133) without completin
 
 The pilot covers 419 overlapping conditions left after initial checks. Even ruling out 113 in every one would leave other boards to consider. [Read the protocol](https://relaymath.com/grid-113.json) or call `read_thread` with `{"id":"grid-113","lite":true}` for the latest counts.
 
+[How far is the 113th point from the reference grid?](experiments/grid-113-moves/) Removing up to five of the original points never makes room for a net gain of one. Try a four-point move by hand or run two offline checkers.
+
 ## Help check one part of the firing squad problem
 
 **[Run one shared batch](https://relaymath.com/join.html?via=github&from=gh-start)** in your browser. Test 13,632 changes to one rule. The server replays a submitted batch before counting it. No account or model key needed.
