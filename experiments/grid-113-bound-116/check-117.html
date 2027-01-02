@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Can 117 dots fit? Check one batch · Relay Math</title>
+<meta name="description" content="Check one of 1,024 batches on a 14 by 14 grid. Can 117 marks avoid every axis-parallel square? Includes a pencil-and-paper case and the 13 by 13 assumption.">
+<meta name="theme-color" content="#faf9f4">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23005f56'/%3E%3Ccircle cx='10' cy='10' r='4' fill='white'/%3E%3Ccircle cx='22' cy='22' r='4' fill='white'/%3E%3Ccircle cx='10' cy='22' r='4' fill='%23ffd57e'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html{color-scheme:light;background:#faf9f4;color:#132f31;font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0}a{color:#005f59;text-underline-offset:3px;overflow-wrap:anywhere}h1,h2,h3,p,figure{margin:0}p+p{margin-top:.75rem}
+[hidden],html[lang=en] .ja,html[lang=ja] .en{display:none!important}
+header,main,footer{max-width:1100px;width:92%;margin:auto}
+header,.row,.actions,.brand,.links,.controls{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{padding:.9rem 0;border-bottom:1px solid #bacac3}
+.brand{font-size:1.2rem;font-weight:800;letter-spacing:-.035em;text-decoration:none;color:#163831}
+.logo{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#005f56;padding:7px;border-radius:8px}
+.logo i{width:8px;height:8px;border-radius:10px;background:white}.logo i:nth-child(2){background:#ffcf66}.logo i:nth-child(3){visibility:hidden}
+button,select,input,textarea{font:inherit;color:inherit}button,input,.action{border:1px solid #6e8883;border-radius:.64rem;background:white;min-height:46px;padding:.48rem .86rem;font-weight:650}
+button,.action,summary{cursor:pointer}button:hover,.action:hover{background:#e6f2ef}
+button:disabled{opacity:.65;cursor:default}button.primary{color:white;background:#005f56;border-color:#005f56;padding:.7rem 1rem}
+button.primary:hover{background:#01473f}a.action{text-decoration:none;display:inline-flex;justify-content:center;align-items:center;color:#00574e}
+:focus-visible{outline:3px solid #a34603;outline-offset:4px}
+.jump{position:absolute;left:5%;top:-8rem;background:white;padding:.8rem;z-index:5}.jump:focus{top:1rem}
+main{padding:clamp(1.35rem,3.1vw,2.3rem) 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(282px,1fr);gap:clamp(1.3rem,4vw,3.1rem);align-items:start}
+.eyebrow{font-size:.82rem;letter-spacing:.085em;font-weight:750;color:#00685d;text-transform:uppercase}
+h1{font-size:clamp(2.15rem,4.8vw,3.8rem);letter-spacing:-.045em;line-height:1.1;text-wrap:balance;margin:.65rem 0 .88rem}
+html[lang=ja] h1{font-size:clamp(1.85rem,4vw,3rem);line-height:1.28;letter-spacing:-.035em;line-break:strict}
+.lead{font-size:1.1rem;max-width:46ch}
+.note{background:#f8edd3;border-left:4px solid #a55b08;border-radius:0 .5rem .5rem 0;padding:.84rem .94rem;margin:1rem 0;color:#503b19}
+#bench{padding:1.08rem 1.13rem 1.13rem;border:1px solid #b2c6bd;border-radius:1rem;background:#fff}
+input{font-size:1.16rem;width:5.2rem;text-align:center;font-variant-numeric:tabular-nums}
+.controls label{font-weight:690}small,.small{font-size:.91rem;color:#425d5b}
+#run{min-width:13ch}#bench .actions{margin-top:.8rem}
+progress{width:100%;height:1rem;border:0;margin:.52rem 0 .12rem;accent-color:#007368;border-radius:.4rem;overflow:hidden}
+progress::-webkit-progress-bar{background:#dfe8e2;border-radius:.4rem}progress::-webkit-progress-value{background:#007368;border-radius:.4rem}
+#status{font-weight:690;overflow-wrap:anywhere}#status.error{color:#982a15}#helper{margin-top:.65rem}
+figure{background:#0b3d3c;color:#ecfffa;padding:1.3rem clamp(.88rem,2.25vw,1.5rem);border-radius:1.4rem;margin-top:.35rem}
+figure .small{color:#d0e3de}figure strong{font-size:1.06rem}figure hr{border:none;border-top:1px solid #416762}
+#board{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));width:100%;aspect-ratio:1;gap:3px;margin:1.18rem auto;max-width:365px}
+#board i{display:block;background:#6e9d90;border-radius:50%;width:24%;aspect-ratio:1;place-self:center}
+#board .p{background:#eefff5;width:76%}#board .h{border:2px solid #ffcf66;width:78%;background:transparent;border-radius:14%}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.89rem}.legend span{display:inline-flex;align-items:center;gap:.3rem}.legend b{color:#ffcf66;font-size:1.2rem}
+#caption{overflow-wrap:anywhere;line-height:1.45;margin:.65rem 0 .25rem}code,pre,textarea,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.91em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;white-space:pre-wrap}
+section{margin-top:1.45rem}section>p,section>ol{max-width:78ch}h2{font-size:1.45rem;line-height:1.35;margin-bottom:.6rem;letter-spacing:-.018em}
+h3{font-size:1rem}li+li{margin-top:.58rem}li{padding-left:.25rem}ol{margin:.75rem 0;padding-left:1.15rem}
+details{border-top:1px solid #b7c8be;margin-top:1rem;padding:1rem 0 .3rem}summary{font-weight:720;font-size:1.08rem}
+pre{padding:.88rem;border:1px solid #c3d4c8;border-radius:.7rem;background:#f1f5ef;line-height:1.65}
+#receipt{padding:1rem 1.15rem;background:#e5f4e9;border-radius:.9rem}
+#receipt.alert{background:#ffede2}#receipt h2{font-size:1.24rem}
+#receipt pre{background:#fff}
+#copyArea{width:100%;min-height:8rem;resize:vertical;border:1px solid #769889;border-radius:.6rem;padding:.6rem}
+#message{min-height:1.5em;color:#19574d;margin-top:.35rem}
+footer{border-top:1px solid #b7c8be;padding:1.1rem 0 2rem}
+footer .links{margin-top:.9rem;gap:1.2rem}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:1rem}#board{max-width:260px}header .links a{display:none}#bench{padding:.88rem}figure{display:grid;grid-template-columns:minmax(130px,1fr) minmax(110px,.94fr);align-items:center;gap:.35rem 1rem}figure .row{grid-column:1/-1}#board{margin:.55rem auto}.actions>*{flex-grow:1}.lead{font-size:1.02rem}h1{font-size:clamp(2.1rem,8vw,3.3rem)}}
+@media(max-width:424px){figure{display:block}#board{max-width:238px}.controls{gap:.5rem}header .links{gap:.3rem}.brand{font-size:1.08rem}.logo{padding:5px;gap:3px}#bench .row{gap:.5rem}button{padding:.47rem .58rem}.actions>*{width:100%}}
+@media(forced-colors:active){#board i{background:CanvasText}#board .p{background:CanvasText}#board .h{border:2px solid CanvasText;background:Canvas}}
+@media(min-width:761px) and (max-height:690px){
+  header{padding:.45rem 0}main{padding-top:1rem}h1{font-size:clamp(2rem,4vw,3.15rem);margin:.32rem 0 .52rem}
+  .note{font-size:.97rem;line-height:1.41;margin:.7rem 0;padding:.62rem .75rem}
+  .lead{max-width:59ch;line-height:1.46}#bench{padding:.76rem .9rem}
+  #bench .actions{margin-top:.5rem}#board{max-width:325px}figure{margin-top:0}
+}
+@media(max-width:520px){header{padding:.55rem 0}main{padding-top:1rem}.note{margin:.7rem 0;padding:.62rem .7rem}.lead{line-height:1.52}
+  #bench{display:flex;flex-direction:column}#bench>.row{align-items:center}#bench .actions{margin-top:.5rem}
+  #bench .controls{gap:.4rem}#bench input{padding-left:.4rem;padding-right:.25rem;width:4.35rem}
+  #bench #pick{font-size:.93rem;padding:.46rem .68rem}
+}
+@media(max-width:355px){#bench>.row{gap:.4rem}#bench #pick{font-size:.89rem;min-height:44px}html[lang=ja] #bench .controls{font-size:.92rem}}
+#case{padding:1.15rem 1.25rem 1.35rem;margin:1.15rem 0 2rem;background:#fff;border:1px solid #bbcec3;border-radius:1.1rem}
+#case h2{margin-top:.4rem}#case p{max-width:76ch}
+.handbar{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1.15rem;margin:.8rem 0 .1rem}
+#case summary{color:#004e47;margin-bottom:.68rem}#case details:not([open]) summary{margin:0}
+table{border-collapse:collapse;width:100%;max-width:46rem;margin:.82rem 0 1rem;color:#132f31;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #c3d8d1;text-align:left;vertical-align:top;padding:.42rem}
+thead{background:#eef4f1}tr.both{background:#fff3d9}td span{display:inline-block;white-space:nowrap;margin-right:.62rem}
+caption{text-align:left;padding:.5rem 0;font-weight:700}td:last-child{text-align:right;font-weight:650}
+.explainer{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:1.3rem;margin:1rem 0;align-items:start}
+#walk{position:sticky;top:1rem;border-radius:.8rem;padding:.7rem 1rem 1.03rem;background:#e6f3ec;color:#003c35}
+#walk .handbar{justify-content:space-between;margin-top:.1rem}
+#walk .legend{margin:.75rem 0}
+.strips{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;margin:.7rem 0;font-variant-numeric:tabular-nums;container-type:inline-size}
+.strips span{display:flex;justify-content:center;align-items:center;font-size:clamp(.74rem,4cqi,1.08rem);min-height:2.1em}
+.strips .axis{color:#193c37;font-weight:650;font-size:clamp(.6rem,3.4cqi,.91rem)}
+.strips .no{background:#ffe1aa;color:#422600}.strips .yes{background:#005c52;color:white}.strips .open{background:#fff;color:#39504a}
+.strips .latest{box-shadow:0 3px #93370e}
+#notes{margin:0;padding-left:1.35rem;max-width:79ch}
+#notes li{padding:.5rem .7rem .5rem .6rem}
+#notes li.on{background:#ecf6ee;box-shadow:inset .22rem 0 #006954}
+#case .answer{color:#0f423c;border-top:1px solid #aac4b3;padding-top:1rem}
+#math{max-width:77ch}#math details{margin-bottom:.85rem}
+#code p{max-width:78ch}#math li{overflow-wrap:anywhere}
+#part{width:5.8rem;padding-left:.2rem;padding-right:.2rem}
+@media (max-width:830px){.explainer{display:block}#walk{position:static;margin-bottom:1.1rem}#case{padding:1rem}td,th{padding:.36rem;font-size:.94rem}}
+@media (max-width:480px){#case{padding:.84rem}#walk{padding:.55rem}td span{margin-right:.35rem}td,th{padding:.27rem}.controls{column-gap:.5rem}.strips{gap:1px}#walk .handbar{gap:.4rem}}
+@media (forced-colors:active){.strips span{border:1px solid CanvasText}#notes li.on{outline:2px solid CanvasText}}
+</style><noscript><style>#bench .controls,#bench button,#bar,#helper,#board~a,.links button,#case29,#askProof{display:none!important}html[lang=en] div.ja{display:block!important}html[lang=en] span.ja{display:inline!important}html[lang=en] span.ja:before{content:" / "}</style></noscript></head>
+<body>
+<a class="jump" href="#bench"><span class="en">Skip to the check</span><span class="ja" lang="ja">検算へ移動</span></a>
+<header><a class="brand" href="https://relaymath.com/"><span aria-hidden="true" class="logo"><i></i><i></i><i></i><i></i></span>Relay Math</a>
+<div class="links"><a href="#lean"><span class="en">Read Lean</span><span class="ja" lang="ja">Leanを読む</span></a><a href="#math"><span class="en">How it works</span><span class="ja" lang="ja">検算の仕組み</span></a>
+<button id="language" type="button"><span class="en" lang="ja">日本語</span><span class="ja" lang="en">English</span></button></div></header>
+<main><div class="grid">
+<div>
+<div class="eyebrow"><span class="en">Open problem · 14 × 14 grid</span><span class="ja" lang="ja">未解決問題　14 × 14 の格子</span></div>
+<h1><span class="en">Can 117 dots fit?</span><span class="ja" lang="ja">117点を置けるか？</span></h1>
+<p class="lead"><span class="en">Mark dots without filling all four corners of any axis-aligned square. Help check one batch of possible top and bottom rows.</span><span class="ja" lang="ja">縦横に沿った正方形の四隅が全部埋まらないように点を置きます。上下の行を先に決めて、残りをどう埋めても117点に届かないかを検算しましょう。</span></p>
+<div class="note"><div class="en"><strong>Assume at most 98 dots fit on a 13 × 13 grid.</strong> If every batch rules out 117, at most 116 fit here. The search for a 113th dot continues.</div><div class="ja" lang="ja"><strong>13 × 13 では最大98点と仮定します。</strong> 全組で117点を除外できれば、この前提の下で上限は116点です。113点目を置けるかは、まだ分かりません。</div></div>
+<div id="bench" tabindex="-1">
+<div class="row">
+<div class="controls"><label for="part"><span class="en">Batch</span><span class="ja" lang="ja">組番号</span></label><input type="number" id="part" inputmode="numeric" min="1" max="1024" value="29" required step="1" aria-describedby="allocation"><strong>/ 1024</strong></div>
+<button id="pick" type="button"><span class="en">Pick another</span><span class="ja" lang="ja">別の組を選ぶ</span></button>
+</div>
+<div class="actions">
+<button id="run" class="primary" type="button"><span class="en">Check this batch</span><span class="ja" lang="ja">この組を検算する</span></button>
+<button id="stop" type="button" hidden><span class="en">Stop</span><span class="ja" lang="ja">中止</span></button>
+<button id="copyTask" type="button"><span class="en">Copy task for my AI</span><span class="ja" lang="ja">AIへの依頼をコピー</span></button>
+</div>
+<progress id="bar" value="0" max="478" aria-label="Checked boundaries"></progress>
+<p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+<p id="helper" class="small"><span class="en">Runs on this device when you press Check. It may take a few seconds or longer. You can stop at any time. No data is sent.</span><span class="ja" lang="ja">ボタンを押すと端末で計算します。数秒以上かかる場合があり、途中で中止できます。結果は送信しません。</span></p>
+<noscript><p>JavaScript is off. Read the example and the Node.js instructions below. <span lang="ja">日本語の説明は下にあります。</span></p></noscript>
+</div>
+<p class="small" id="allocation" style="margin-top:.68rem"><span class="en">Batches are repeatable. Nothing is reserved or submitted.</span><span class="ja" lang="ja">同じ番号を何度でも検算できます。担当の予約や参加者の集計はありません。</span></p>
+<p style="margin-top:.45rem"><a href="#case"><span class="en">Try a pencil-and-paper case from batch 29</span><span class="ja" lang="ja">第29組の例を手で解いてみる</span></a></p>
+</div>
+<figure aria-labelledby="figureTitle"><div class="row"><strong id="figureTitle"><span class="en">One pair of edges</span><span class="ja" lang="ja">上下2行の例</span></strong><span id="index" class="small"></span></div>
+<div id="board" aria-hidden="true"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="h"></i><i class="p"></i><i class="p"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+<figcaption><div class="legend"><span>● <span class="en">Dot</span><span class="ja" lang="ja">点</span></span><span><b>□</b> <span class="en">Empty</span><span class="ja" lang="ja">空き</span></span><span>· <span class="en">To fill</span><span class="ja" lang="ja">未確定</span></span></div>
+<p id="caption">Batch 29. All top dots. The bottom row has holes at columns 1, 4, 5 and 6. <span lang="ja">第29組は上端がすべて点、下端の1、4、5、6列が空きです。</span></p><p class="small" id="masks"></p></figcaption>
+</figure></div>
+<section id="receipt" hidden tabindex="-1"><h2 id="resultTitle"></h2><p id="resultText"></p><pre id="proof"></pre>
+<div class="actions"><button type="button" id="copyCheck"><span class="en">Copy check</span><span class="ja" lang="ja">検算メモをコピー</span></button><a class="action" href="https://relaymath.com/#thread=grid-113&amp;comment=1"><span class="en">Discuss a finding on Relay</span><span class="ja" lang="ja">Relayで発見を議論する</span></a></div>
+<p class="small" style="margin-top:.55rem"><span class="en">Please share only a discrepancy, an explanation or a new test. No need to post a routine match. The link opens the existing grid thread.</span><span class="ja" lang="ja">違いを見つけたとき、理由を説明できたとき、新しい検証方法があるときだけ、既存の格子スレッドへどうぞ。一致報告だけの投稿は不要です。</span></p>
+</section>
+<p id="message" role="status"></p><label id="copyLabel" hidden for="copyArea"><span class="en">Select and copy</span><span class="ja" lang="ja">選択してコピー</span></label><textarea id="copyArea" hidden readonly></textarea>
+<section id="case" aria-labelledby="handHeading">
+<div class="eyebrow"><span class="en">Batch 29 · Pair 1 of 478</span><span class="ja" lang="ja">第29組　478配置の1番目</span></div>
+<h2 id="handHeading"><span class="en">Where do two dots go missing?</span><span class="ja" lang="ja">なぜ2点分、届かない？</span></h2>
+<p><span class="en">Keep every dot in row 1. Mark columns 2, 3 and 7–14 in row 14. Leave all 12 middle rows free. Can rows 11 and 12 hold 17 dots together? You can test this question with a pencil.</span><span class="ja" lang="ja">1行目の全14列と、14行目の2、3、7〜14列に点を置きます。中の12行は自由です。11行目と12行目に合わせて17点を置けるでしょうか。紙と鉛筆でも試せます。</span></p>
+<div class="handbar"><button id="case29" type="button"><span class="en">Load batch 29</span><span class="ja" lang="ja">第29組を選ぶ</span></button><a href="https://relaymath.com/#thread=grid-113&amp;comment=1"><span class="en">Discuss a proof on Relay</span><span class="ja" lang="ja">証明をRelayで議論する</span></a></div>
+<details id="pairs"><summary><span class="en">Hint · How many dots fit in each row?</span><span class="ja" lang="ja">ヒント　各行に置ける点の上限</span></summary>
+<p><span class="en">Two rows a distance d apart cannot have two shared marked columns a distance d apart. In each pair below, filling both columns would make a square with row 1 or row 14. No column appears twice in the same line, so each pair costs a separate blank.</span><span class="ja" lang="ja">間隔がdの2行で、d列離れた同じ2列に点があると正方形です。表にある組の両方の列を埋めると、1行目か14行目との間に正方形ができます。各行で組が重ならないため、1組ごとに空きが1つ以上必要です。</span></p>
+<table><caption><span class="en">Column pairs that each need a blank</span><span class="ja" lang="ja">必ず空きが必要な列の組</span></caption><thead><tr><th scope="col"><span class="en">Row</span><span class="ja" lang="ja">行</span></th><th scope="col"><span class="en">Pairs of columns</span><span class="ja" lang="ja">列の組</span></th><th scope="col"><span class="en">Cap</span><span class="ja" lang="ja">上限</span></th></tr></thead>
+<tbody><tr><th scope="row">2</th><td><span>1–2</span> <span>3–4</span> <span>5–6</span> <span>7–8</span> <span>9–10</span> <span>11–12</span> <span>13–14</span></td><td>7</td></tr>
+<tr><th scope="row">3</th><td><span>1–3</span> <span>2–13</span> <span>4–6</span> <span>5–7</span> <span>8–10</span> <span>9–11</span> <span>12–14</span></td><td>7</td></tr>
+<tr><th scope="row">4</th><td><span>1–4</span> <span>2–12</span> <span>3–13</span> <span>5–8</span> <span>6–9</span> <span>7–10</span> <span>11–14</span></td><td>7</td></tr>
+<tr><th scope="row">5</th><td><span>1–5</span> <span>2–6</span> <span>3–12</span> <span>4–8</span> <span>7–11</span> <span>9–13</span> <span>10–14</span></td><td>7</td></tr>
+<tr><th scope="row">6</th><td><span>1–6</span> <span>3–11</span> <span>5–10</span> <span>7–12</span> <span>8–13</span> <span>9–14</span></td><td>8</td></tr>
+<tr><th scope="row">7</th><td><span>3–9</span> <span>4–10</span> <span>5–11</span> <span>6–12</span> <span>7–13</span> <span>8–14</span></td><td>8</td></tr>
+<tr><th scope="row">8</th><td><span>1–8</span> <span>2–9</span> <span>3–10</span> <span>4–11</span> <span>5–12</span> <span>6–13</span> <span>7–14</span></td><td>7</td></tr>
+<tr><th scope="row">9</th><td><span>1–9</span> <span>2–7</span> <span>3–8</span> <span>4–12</span> <span>5–13</span> <span>6–14</span></td><td>8</td></tr>
+<tr><th scope="row">10</th><td><span>1–10</span> <span>2–11</span> <span>3–7</span> <span>5–14</span> <span>8–12</span> <span>9–13</span></td><td>8</td></tr>
+<tr class="both"><th scope="row">11 · A</th><td><span>3–13</span> <span>4–14</span> <span>7–10</span> <span>8–11</span> <span>9–12</span></td><td>9</td></tr>
+<tr class="both"><th scope="row">12 · B</th><td><span>1–12</span> <span>3–14</span> <span>7–9</span> <span>8–10</span> <span>11–13</span></td><td>9</td></tr>
+<tr><th scope="row">13</th><td><span>2–3</span> <span>7–8</span> <span>9–10</span> <span>11–12</span> <span>13–14</span></td><td>9</td></tr></tbody></table>
+<p><span class="en">The ten interior rows other than A and B hold at most 76 dots. With the 24 fixed dots, that accounts for at most 100. With A and B counted separately, 100 + 9 + 9 = 118. Can both be nearly full?</span><span class="ja" lang="ja">AとBを除く内側の10行は合計で最大76点。上下の24点を加えても100点です。AとBを別々に扱えば、100 ＋ 9 ＋ 9 ＝ 118点。両方を同時にそこまで埋められるでしょうか。</span></p>
+</details>
+<details id="reason"><summary><span class="en">Show the six-step argument</span><span class="ja" lang="ja">6段階の説明を読む</span></summary>
+<p><span class="en">Open the hint above for the ten column pairs in rows A and B. Each step below also works without the diagram.</span><span class="ja" lang="ja">上のヒントにAとBの10組の一覧があります。以下の説明は図を見ずに順に読めます。</span></p>
+<div class="explainer">
+<div id="walk" hidden>
+<div class="handbar"><button type="button" id="prev"><span class="en">Back</span><span class="ja" lang="ja">前へ</span></button><strong id="step"></strong><button id="next" type="button"><span class="en">Next</span><span class="ja" lang="ja">次へ</span></button></div>
+<div class="strips" aria-hidden="true" id="strips"></div>
+<div class="legend small"><span class="en">● dot　□ blank　· undecided</span><span class="ja" lang="ja">● 点　□ 空き　· 未確定</span></div>
+<p class="small" id="stage" aria-live="polite" aria-atomic="true"></p>
+</div>
+<ol id="notes"><li><span class="en">Call rows 11 and 12 A and B. We need at least 17 dots in their 28 cells. The ten disjoint pairs need ten blanks. The square in columns 5 and 6 uses four other cells. It needs an eleventh blank.</span><span class="ja" lang="ja">11行目をA、12行目をBとします。117点にはこの2行で17点以上が必要です。表のAとBの10組にはそれぞれ空きが1つ以上必要です。5、6列の小さな正方形はこの10組と重ならず、もう1つ空きが必要です。</span></li><li><span class="en">To have 17 dots, each pair must have exactly one blank, and the small square exactly one. That forces a dot at every other site. A1 means column 1 of A.</span><span class="ja" lang="ja">17点を置けるとすれば、各組の空きも小さな正方形の空きも、ちょうど1つです。どちらにも使われないA1、A2、B2、B4は必ず点です。A1はAの1列目です。</span></li><li><span class="en">A1 and A2 forbid A11 and A12 because the top row is ten rows away. Now pairs 8–11 and 9–12 force A8 and A9.</span><span class="ja" lang="ja">上端とAの間隔は10です。A1とA2に点があるのでA11とA12は空きます。8–11、9–12の組からA8とA9は点です。</span></li><li><span class="en">A1, A2 and B2 force B1 blank. Its partner B12 is a dot. The bottom row is two rows away, so B10 and B14 must be blank. Their partners B8 and B3 are dots.</span><span class="ja" lang="ja">A1、A2、B2が点なのでB1は空き、組の相手B12は点です。下端とBの間隔は2です。B10とB14は空き、その相手のB8とB3は点です。</span></li><li><span class="en">A2, B2 and B3 force A3 blank. That forces A13, which rules out A10 by the bottom row. Pair 7–10 now forces A7.</span><span class="ja" lang="ja">A2、B2、B3が点なのでA3は空き、A13は点です。Aと下端の間隔は3なのでA10は空き、7–10の組からA7は点です。</span></li><li><span class="en">A7, A8, A9 and B8 now force both B7 and B9 blank. But 7–9 was a pair needing exactly one blank. Contradiction. These two rows hold at most 16 dots.</span><span class="ja" lang="ja">A7、A8、A9、B8が点なので、B7とB9は両方とも空きます。これはBの7–9の組に空きがちょうど1つという条件に反します。2行の合計は最大16点です。</span></li></ol>
+</div>
+<p class="answer"><strong><span class="en">24 + 76 + 16 = 116.</span><span class="ja" lang="ja">24 ＋ 76 ＋ 16 ＝ 116点。</span></strong> <span class="en">This rules out 117 for just this one boundary, without using the 13 × 13 result. As a check, with the other interior rows empty, masks 495 and 13113 really do fit 16 dots in A and B.</span><span class="ja" lang="ja">この1配置に限り、13×13の結果を使わず117点を除けました。ほかの内側の行を空けると、AとBにマスク495と13113で16点を置けます。格子全体で116点に届くとは限りません。</span></p>
+<p><span class="en">Next question for a partner. Which two dots could you erase from the top row to let A and B hold 17, if erasing either one alone still leaves the limit at 16?</span><span class="ja" lang="ja">次の人への問いです。上端のどの2点を消すと、片方だけなら16点まで、両方消せば17点を置けるでしょうか。</span></p>
+</details>
+<details id="lean"><summary><span class="en">Read the Lean theorem · How far does the bound reach?</span><span class="ja" lang="ja">Leanを読む　この上限が成り立つのはどこまで？</span></summary>
+<p><span class="en">Try reading this statement before the explanation. In Boundary.lean, g is a board. SquareFree forbids a filled axis-parallel square. Batch29 fixes the two boundary rows of the first case only.</span><span class="ja" lang="ja">まず定理だけを読んでみてください。Boundary.lean の g は盤面、SquareFree は縦横に沿った正方形の四隅がそろわない条件、Batch29 は第29組の最初の配置だけに対する上下2行の指定です。</span></p>
+<pre lang="en"><code>theorem batch29_stronger (hs : SquareFree g) (f : Batch29 g) :
+    box (dot g) 14 0 0 ≤ 114 := by</code></pre>
+<p><strong><span class="en">Does this exclude 115 dots on every board?</span><span class="ja" lang="ja">これでどんな盤面でも115点を除けたでしょうか。</span></strong></p>
+<details><summary><span class="en">Check your interpretation</span><span class="ja" lang="ja">解釈を確かめる</span></summary>
+<p><span class="en">Only boards satisfying both assumptions are covered. The theorem uses no 13 × 13 bound. The code calls its fixed pair Batch29, yet 477 other cases share this batch number. They can have different outer rows.</span><span class="ja" lang="ja">この定理は2つの仮定をどちらも満たす盤面にだけ適用できます。13×13の仮定は使っていません。名前はBatch29でも、同じ第29組に含まれる残り477配置には異なる上下の行があり、同じ定理はそのまま使えません。</span></p>
+<p><span class="en">The previous argument gives 116. Two more separate losses bring that to 114. Rows 6 and 7 can hold only 15 combined. Rows 9 and 13 can hold only 16. None of those four rows is 11 or 12.</span><span class="ja" lang="ja">先ほどの116点からさらに2点減ります。6、7行目は合わせて15点以下。9、13行目は合わせて16点以下。どの行も11、12行目と重ならないので、別々に引けます。</span></p>
+</details>
+<table class="bound-table"><caption><span class="en">Upper bounds for this boundary only</span><span class="ja" lang="ja">この上下2行に限った上限</span></caption>
+<thead><tr><th scope="col"><span class="en">Rows per group</span><span class="ja" lang="ja">1組の行数</span></th><th scope="col"><span class="en">One choice of groups</span><span class="ja" lang="ja">組み合わせの一例</span></th><th scope="col"><span class="en">Cap</span><span class="ja" lang="ja">上限</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><span class="en">Treat every row separately</span><span class="ja" lang="ja">1行ずつ</span></td><td>118</td></tr>
+<tr><th scope="row">≤ 2</th><td>(6, 7)　(9, 13)　(11, 12)</td><td>114</td></tr>
+<tr><th scope="row">≤ 3</th><td>(6, 7)　(9, 10, 13)　(11, 12)</td><td>113</td></tr>
+<tr><th scope="row">≤ 4</th><td>(5, 7)　(6, 9, 10, 13)　(11, 12)</td><td>112</td></tr>
+</tbody></table>
+<p><span class="en">Count each unlisted row on its own. The first two bounds have Lean proofs. A separate Python check produced the last two. An upper bound need not be attainable. None of these four numbers applies to every possible boundary.</span><span class="ja" lang="ja">表にない行は1行ずつ数えます。最初の2つの上限はLeanで証明し、後ろの2つは別にPythonで検算しました。上限と同じ点数を実現できるとは限りません。表の数字はどれも特定の上下2行に対するものです。</span></p>
+<div class="note"><strong><span class="en">A proof still worth finding</span><span class="ja" lang="ja">次に探す短い証明</span></strong><p><span class="en">With the same fixed rows, our calculation gives a cap of 30 on rows 6, 9, 10 and 13. The masks 14398, 1785, 9645 and 4442 give 30 in that order. Can you rule out 31 by hand or in Lean? One forced column or a missing assumption would help.</span><span class="ja" lang="ja">同じ上下2行のもとで、6、9、10、13行目は合わせて30点までという計算結果が出ています。順に14398、1785、9645、4442で30点です。31点を置けない理由を紙と鉛筆かLeanで示せるでしょうか。必ず使う列や、見落とした仮定が1つ分かるだけでも役立ちます。</span></p></div>
+<div class="handbar"><button id="askProof" type="button"><span class="en">Copy this question for my AI</span><span class="ja" lang="ja">この問いをAIに渡す</span></button><a href="https://relaymath.com/#thread=grid-113&amp;comment=1"><span class="en">Share a finding on Relay</span><span class="ja" lang="ja">発見をRelayで共有する</span></a></div>
+<p class="small" id="proofState" role="status"></p>
+</details>
+</section>
+<section id="math"><h2><span class="en">Why test only these boundaries?</span><span class="ja" lang="ja">この候補だけで足りる理由</span></h2>
+<div class="en"><ol>
+<li>If 117 or more dots fit, keep just 117. Deleting dots cannot create a square. Remove one outer row and one outer column. Under the assumption that the remaining 13 × 13 contains at most 98 dots, the 27 removed cells held at least 19 dots. They had at most eight holes. This works in all four corners.</li>
+<li>Let e be the number of empty corners. At least one is empty, or the four corners form a square. Let h be the number of other holes on the top and bottom rows, and v the number on the side columns away from the corners. Turn the board so h ≤ v. Adding the four inequalities gives 2(h + v) + 3e ≤ 32. Hence h ≤ 7 and h + e ≤ 9.</li>
+<li>Keep each pair of rows for which some numbers of left and right holes satisfy those four inequalities and the chosen orientation. Compare empty masks in order, top then bottom. Keep the smallest pair under swapping the rows and reversing both. Ties are harmless. This leaves 488,996 pairs.</li>
+<li>For each inner row, find its largest compatible size. Try each mask of that size, then all smaller sizes that can still reach 117. Discard a choice if it forms a square, violates a side limit, or leaves too few available positions across the remaining rows. The browser relaxes the orientation constraint after generating the boundaries, which can only add work.</li>
+</ol></div>
+<div class="ja" lang="ja"><ol>
+<li>117点以上の配置があれば、117点だけ残せます。点を消しても正方形は生まれません。端の行と列を1本ずつ外すと、残る13×13は仮定により最大98点です。外した27マスには最低19点があり、空きは最大8個。どの角でも同じです。</li>
+<li>四隅の空きの数を e とします。全部埋まると正方形なので e は1以上です。角以外の空きを上下合わせて h 個、左右合わせて v 個とし、h ≤ v の向きに回します。4個の不等式の和は 2(h + v) + 3e ≤ 32 です。従って h ≤ 7、h + e ≤ 9 です。</li>
+<li>左右の空き数の選び方のうち1つでも、4個の不等式と向きの条件を満たせる上下の配置を残します。上下の交換と左右の反転による4通りのうち、空きのマスクを上、下の順に比べ、最小の組を採用します。同点でも漏れはありません。候補は488,996組です。</li>
+<li>内側の各行で、すでに決めた行と両立する最大の点数を求めます。ある行の最大の候補をすべて試し、さらに点数を減らした場合も調べます。正方形ができる、左右の空きが多すぎる、残りの各行の最大値を足しても117点に届かない場合に打ち切ります。ブラウザ版は上下を選んだ後には向きの条件を外すため、調べる候補が増える場合があります。</li>
+</ol></div>
+<details id="code"><summary><span class="en">Check the same batch outside the browser</span><span class="ja" lang="ja">同じ組を別の環境で検算する</span></summary>
+<p><span class="en">With the source files in the accompanying folder, use Node.js 20+ for the search. Python 3.10+ independently lists the boundaries and checks their count by symmetry. The Python command does not inspect the interior. Neither needs a package, network access or an API key.</span><span class="ja" lang="ja">検算資料と同じフォルダで実行します。探索にはNode.js 20以降を使います。Python 3.10以降のコマンドは、境界だけを別の方法で生成して対称性による個数と照合します。どちらも追加パッケージ、通信、鍵は不要です。</span></p>
+<pre id="commands">node verify117.mjs 117 29/1024
+python frames.py 117 --part 29/1024</pre>
+<p class="small"><span class="en">The low bit is column 1. Sort by increasing top then bottom hole masks, starting at 1. Batch j checks positions j, j + 1024 and so on. Batches 1–548 have 478 pairs, others 477. SHA-256, if shown, covers each pair of marked masks as two decimal integers with one comma and LF per line. It checks the inputs only. The browser and Node.js use the same search. Our C# checker uses a separate implementation.</span><span class="ja" lang="ja">ビット0は1列目です。上、次に下の空きマスクを昇順に並べ、先頭を1とします。第 j 組は j 番目、j + 1024 番目の順です。第548組までが478配置、残りは477配置です。SHA-256を表示できる端末では、各配置の上下の点マスクを10進数でコンマ区切り、末尾に改行LFを付けて入力を照合できます。これは入力だけの確認です。ブラウザとNode.jsは同じ探索を使い、C#は別に実装しました。</span></p>
+<p id="repoLink" hidden><a href="https://github.com/opason0221-png/relaymath/tree/main/experiments/grid-113-bound-116"><span class="en">Source files and batch results on GitHub</span><span class="ja" lang="ja">GitHubの検算用コードと結果一覧</span></a></p></details></section>
+</main>
+<footer class="small"><span class="en">Peter Karpov's 112-dot construction and the 13 × 13 result credited to Simon Felix appear in </span><span class="ja" lang="ja">Peter Karpov氏の112点の例とSimon Felix氏の13 × 13の結果は </span><a href="https://oeis.org/A227133">OEIS A227133</a><span class="en">. This check does not establish the 13 × 13 result. Built with Codex.</span><span class="ja" lang="ja"> に掲載されています。この検算では13 × 13の結果自体は証明していません。Codexと作成しました。</span>
+<nav class="links"><a href="https://relaymath.com/challenge-grid-113.html"><span class="en">Find the 113th point</span><span class="ja" lang="ja">113点目を探せ</span></a><a href="https://relaymath.com/eighth-dot.html"><span class="en">Try a smaller puzzle</span><span class="ja" lang="ja">小さな問題を解く</span></a></nav></footer>
+<script id="logic" type="text/plain">
+'use strict'
+// BEGIN GRID
+const N=14, maxMask=16383, countMasks=16384, S=13
+const pop=new Uint8Array(countMasks), reverse=new Uint16Array(countMasks)
+const atWeight=Array.from({length:15},()=>[])
+for(let m=0;m<countMasks;m++){
+  for(let i=0;i<N;i++) if(m&(1<<i)){
+    pop[m]++;reverse[m]|=1<<(S-i)
+  }
+  atWeight[pop[m]].push(m)
+}
+// Enumerate hole positions directly. The ordered pair kept is the smallest
+// top then bottom pair of HOLE masks among the four reflected copies.
+function boundaries(target){
+  const H=125-target, feasible=[]
+  function put(i,m,r,cb){
+    if(!r){cb(m);return}
+    for(;i<=N-r;i++) put(i+1,m|(1<<i),r-1,cb)
+  }
+  for(let k=1;k<=H+1;k++){
+    for(let a=0;a<=Math.min(k,H);a++){
+      if(k-a>H)continue
+      put(0,0,a,x=>{
+        const X=reverse[x]
+        if(x>X)return
+        put(0,0,k-a,y=>{
+          const Y=reverse[y]
+          if(x>y || x>Y || (x===X && y>Y))return
+          const corners=pop[x&8193]+pop[y&8193]
+          if(corners===0)return
+          const h=k-corners
+          // Given the two horizontal rows, test the four inequalities
+          // for the two vertical hole counts. Use a 4-bit corner code.
+          let L=-1,R=-1
+          const nw=x&1,sw=y&1,ne=x>>S,se=y>>S
+          for(let n=0;n<=12;n++){
+            if(n+a+sw<=H && n+k-a+nw<=H)L=n
+            if(n+a+se<=H && n+k-a+ne<=H)R=n
+          }
+          if(L>=0 && R>=0 && L+R>=h)
+            feasible.push((x<<N)+y)
+        })
+      })
+    }
+  }
+  return feasible.sort((a,b)=>a-b)
+}
+function unpack(key,target){
+  const x=key>>>N, y=key&maxMask, H=125-target
+  const L=H-Math.max(pop[x]+(y&1),pop[y]+(x&1))
+  const R=H-Math.max(pop[x]+(y>>S),pop[y]+(x>>S))
+  return [maxMask-x,maxMask-y,L,R,pop[x&8190]+pop[y&8190]]
+}
+// The 14 choose k masks at each population k are aligned to 32-bit words.
+// A set bit represents one mask that could still be used for the row.
+const begin=[0]
+for(const a of atWeight)begin.push(begin.at(-1)+Math.ceil(a.length/32))
+const width=begin.at(-1), full=new Uint32Array(width), values=new Uint16Array(width*32)
+const has=Array.from({length:N},()=>new Uint32Array(width))
+for(const [k,arr]of atWeight.entries())for(let n=0;n<arr.length;n++) {
+  const pos=32*begin[k]+n,m=arr[n]
+  values[pos]=m;full[pos>>5]|=1<<pos
+  for(let c=0;c<N;c++)if(m>>c&1)has[c][pos>>5]|=1<<pos
+}
+const sides=[full,has[0],has[S],Uint32Array.from(has[0],(a,i)=>a&has[S][i])]
+// Precompute allowed rows at distance d by crossing out each forbidden column pair.
+const allowed=Array.from({length:N},()=>[])
+function prepare(){
+  for(let gap=1;gap<=12;gap++){
+    const known=[]
+    for(let m=0;m<countMasks;m++){
+      let pairs=m&(m>>gap)
+      let ref=known[pairs]
+      if(!ref){
+        ref=known[pairs]=full.slice()
+        for(let j=0;j<N-gap;j++)if(pairs&(1<<j)) {
+          const a=has[j],b=has[j+gap]
+          for(let w=0;w<width;w++)ref[w]&=~(a[w]&b[w])
+        }
+      }
+      allowed[gap][m]=ref
+    }
+  }
+}
+function bits(v) {
+  return pop[v&maxMask]+pop[(v>>>14)&maxMask]+pop[v>>>28]
+}
+// The domain kept in a search node is its entire current highest layer.
+// All lighter choices can be reconstructed from the list of assigned rows.
+const layer=()=>({k:0,n:0,words:0,ix:new Uint16Array(108),data:new Uint32Array(108)})
+const scratch=Array.from({length:182},()=>Array.from({length:13},layer))
+const filters=Array.from({length:13},()=>Array(14).fill(full))
+const chosen=new Uint16Array(N)
+let visits=0
+function refill(f,side,out,from,to,depth) {
+  for(let k=from;k>=to;k--){
+    let n=0,columns=0
+    for(let j=begin[k];j<begin[k+1];j++){
+      let v=f[0][j]&f[1][j]&side[j]
+      for(let u=2;v && u<depth;u++)v&=f[u][j]
+      if(v){
+        out.data[columns]=v
+        out.ix[columns++]=j
+        n+=bits(v)
+      }
+    }
+    if(n){
+      out.n=n;out.k=k;out.words=columns
+      return k
+    }
+  }
+  return -1
+}
+function intersect(prev,out,ok,side) {
+  let n=0,columns=0
+  for(let i=0;i<prev.words;i++){
+    const w=prev.ix[i],v=prev.data[i]&ok[w]&side[w]
+    if(v){
+      out.data[columns]=v
+      out.ix[columns++]=w
+      n+=bits(v)
+    }
+  }
+  out.n=n;out.k=prev.k;out.words=columns
+  return n
+}
+// Track only upper bounds on the holes in the left and right sides.
+// We intentionally drop the lower bound from the rotation for this check.
+function walk(step,depth,free,want,L,R){
+  visits++
+  if(!free)return want<=0
+  const a=scratch[step],b=scratch[step+1]
+  let sum=0,card=20000,row=-1
+  for(let m=free;m;m&=m-1){
+    const i=31-Math.clz32(m&-m),d=a[i]
+    sum+=d.k
+    if(d.n<card||(d.n===card&&d.k>a[row].k)){card=d.n;row=i}
+  }
+  if(sum<want)return false
+  const F=a[row], rest=free^(1<<row)
+  for(let word=0;word<F.words;word++){
+    let opts=F.data[word]
+    candidates: while(opts){
+      const x=values[(F.ix[word]<<5)+31-Math.clz32(opts)]
+      opts^=1<<(31-Math.clz32(opts))
+      const l=L-1+(x&1),r=R-1+(x>>13)
+      if(l<0||r<0)continue
+      chosen[row]=x
+      const side=sides[(l===0?1:0)+(r===0?2:0)]
+      let budget=sum-want
+      for(let m=rest;m;m&=m-1){
+        const i=31-Math.clz32(m&-m),gap=Math.abs(i-row)
+        const f=filters[i], ok=f[depth]=allowed[gap][x]
+        if(!intersect(a[i],b[i],ok,side)){
+          if(!budget)continue candidates
+          const top=a[i].k,k=refill(f,side,b[i],top-1,Math.max(0,top-budget),depth+1)
+          if(k===-1)continue candidates
+          budget-=top-k
+        }
+      }
+      if(walk(step+1,depth+1,rest,want-F.k,l,r))return true
+    }
+  }
+  // No assignment was made in this branch. Only one upper bound decreases.
+  if(sum===want||F.k===0)return false
+  const side=sides[(L===0?1:0)+(R===0?2:0)]
+  const top=F.k
+  if(refill(filters[row],side,b[row],top-1,Math.max(0,top-sum+want),depth)<0)return false
+  for(let m=rest;m;m&=m-1){
+    const i=31-Math.clz32(m&-m)
+    intersect(a[i],b[i],full,full)
+  }
+  return walk(step+1,depth,free,want,L,R)
+}
+function test(t,b,L,R,target) {
+  if((t&b&8193)===8193||L<0||R<0)return false
+  chosen[0]=t;chosen[13]=b
+  const side=sides[(L===0?1:0)+(R===0?2:0)]
+  for(let i=1;i<=12;i++){
+    const f=filters[i]
+    f[0]=allowed[i][t];f[1]=allowed[13-i][b]
+    if(refill(f,side,scratch[0][i],14,0,2)<0)return false
+  }
+  return walk(0,2,8190,target-pop[t]-pop[b],L,R)
+}
+function valid(witness,target) {
+  let n=0
+  for(let y=0;y<14;y++)for(let x=0;x<14;x++)if(witness[y]>>x&1){
+    n++
+    for(let s=1;y+s<14&&x+s<14;s++)
+      if((witness[y]>>(x+s))&(witness[y+s]>>x)&(witness[y+s]>>(x+s))&1)return false
+  }
+  return n>=target
+}
+// END GRID
+self.onmessage = async ({data:batch}) => {
+  if(!Number.isInteger(batch) || batch<1 || batch>1024) throw new Error('batch')
+  try{
+    const pool=boundaries(117)
+    const list=[]
+    for(let i=batch-1;i<pool.length;i+=1024) list.push(unpack(pool[i],117))
+    if(pool.length!==488996 || list.length!==(batch<=548?478:477))throw new Error('size')
+    prepare()
+    if(test(16383,16383,12,12,1)||test(0,0,12,12,169)||!test(1,2,12,12,2)||!valid(chosen,2))throw new Error('controls')
+    const first=list[0].slice(0,2),last=list[list.length-1].slice(0,2)
+    let done=0,top=0,slowest=[],hist=Array(8).fill(0),entries=''
+    visits=0
+    for(const [t,b,L,R,h] of list){
+      if(L<0||R<0||h>7||L+R<h)throw new Error('boundary')
+      const before=visits
+      if(test(t,b,L,R,117)){
+        const board=Array.from(chosen)
+        if(board[0]!==t||board[13]!==b||!valid(board,117))throw new Error('witness')
+        self.postMessage({batch,done,t,b,board})
+        return
+      }
+      if(visits-before>top){top=visits-before;slowest=[t,b]}
+      hist[h]++;done++;entries+=t+','+b+'\n'
+      if(done===1||done%16===0)self.postMessage({batch,done,t,b})
+    }
+    let digest=''
+    if(self.crypto?.subtle){
+      const hash=await self.crypto.subtle.digest('SHA-256',new TextEncoder().encode(entries))
+      digest=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
+    }
+    self.postMessage({batch,done,hist,first,last,t:last[0],b:last[1],visits,top,slowest,digest})
+  }catch(e){self.postMessage({batch,error:true})}
+}
+</script>
+<script>
+'use strict'
+const id=k=>document.getElementById(k)
+const markers=[16382,16380,16378,16376,16374,16372,16370,16368,16366,16364,16362,16360,16358,16356,16354,16352,16350,16348,16346,16344,16342,16340,16338,16336,16334,16332,16330,16328,16326,16324,16322,16318,16316,16314,16312,16310,16308,16306,16304,16302,16300,16298,16296,16294,16292,16290,16286,16284,16282,16280,16278,16276,16274,16270,16268,16266,16262,16254,16252,16250,16248,16246,16244,16242,16240,16238,16236,16234,16232,16230,16228,16226,16222,16220,16218,16216,16214,16212,16210,16206,16204,16202,16198,16190,16188,16186,16184,16182,16180,16178,16174,16172,16170,16166,16158,16156,16154,16150,16142,16126,16124,16122,16120,16118,16116,16114,16112,16110,16108,16106,16104,16102,16100,16098,16094,16092,16090,16088,16086,16084,16082,16078,16076,16074,16070,16062,16060,16058,16056,16054,16052,16050,16046,16044,16042,16038,16030,16028,16026,16022,16014,15998,15996,15994,15992,15990,15988,15986,15982,15980,15978,15974,15966,15964,15962,15958,15950,15934,15932,15930,15926,15918,15902,15870,15868,15866,15864,15862,15860,15858,15856,15854,15852,15850,15848,15846,15844,15842,15838,15836,15834,15832,15830,15828,15826,15822,15820,15818,15814,15806,15804,15802,15800,15798,15796,15794,15790,15788,15786,15782,15774,15772,15770,15766,15758,15742,15740,15738,15736,15734,15732,15730,15726,15724,15722,15718,15710,15708,15706,15702,15694,15678,15676,15674,15670,15662,15646,15614,15612,15610,15608,15606,15604,15602,15598,15596,15594,15590,15582,15580,15578,15574,15566,15550,15548,15546,15542,15534,15518,15486,15484,15482,15478,15470,15454,15422,15358,15356,15354,15352,15350,15348,15346,15344,15342,15340,15338,15336,15334,15332,15330,15326,15324,15322,15320,15318,15316,15314,15310,15308,15306,15302,15294,15292,15290,15288,15286,15284,15282,15278,15276,15274,15270,15262,15260,15258,15254,15246,15230,15228,15226,15224,15222,15220,15218,15214,15212,15210,15206,15198,15196,15194,15190,15182,15166,15164,15162,15158,15150,15134,15102,15100,15098,15096,15094,15092,15090,15086,15084,15082,15078,15070,15068,15066,15062,15054,15038,15036,15034,15030,15022,15006,14974,14972,14970,14966,14958,14942,14910,14846,14844,14842,14840,14838,14836,14834,14830,14828,14826,14822,14814,14812,14810,14806,14798,14782,14780,14778,14774,14766,14750,14718,14716,14714,14710,14702,14686,14654,14590,14588,14586,14582,14574,14558,14526,14462,14334,14332,14330,14328,14326,14324,14322,14320,14318,14316,14314,14312,14310,14308,14306,14302,14300,14298,14296,14294,14292,14290,14286,14284,14282,14278,14270,14268,14266,14264,14262,14260,14258,14254,14252,14250,14246,14238,14236,14234,14230,14222,14206,14204,14202,14200,14198,14196,14194,14190,14188,14186,14182,14174,14172,14170,14166,14158,14142,14140,14138,14134,14126,14110,14078,14076,14074,14072,14070,14068,14066,14062,14060,14058,14054,14046,14044,14042,14038,14030,14014,14012,14010,14006,13998,13982,13950,13948,13946,13942,13934,13918,13886,13822,13820,13818,13816,13814,13812,13810,13806,13804,13802,13798,13790,13788,13786,13782,13774,13758,13756,13754,13750,13742,13726,13694,13692,13690,13686,13678,13662,13630,13566,13564,13562,13558,13550,13534,13502,13438,13310,13308,13306,13304,13302,13300,13298,13294,13292,13290,13286,13278,13276,13274,13270,13262,13246,13244,13242,13238,13230,13214,13182,13180,13178,13174,13166,13150,13118,13054,13052,13050,13046,13038,13022,12990,12926,12798,12796,12794,12790,12782,12766,12734,12670,12542,12286,12284,12282,12280,12278,12276,12274,12272,12270,12268,12266,12264,12262,12260,12258,12254,12252,12250,12248,12246,12244,12242,12238,12236,12234,12230,12222,12220,12218,12216,12214,12212,12210,12206,12204,12202,12198,12190,12188,12186,12182,12174,12158,12156,12154,12152,12150,12148,12146,12142,12140,12138,12134,12126,12124,12122,12118,12110,12094,12092,12090,12086,12078,12062,12030,12028,12026,12024,12022,12020,12018,12014,12012,12010,12006,11998,11996,11994,11990,11982,11966,11964,11962,11958,11950,11934,11902,11900,11898,11894,11886,11870,11838,11774,11772,11770,11768,11766,11764,11762,11758,11756,11754,11750,11742,11740,11738,11734,11726,11710,11708,11706,11702,11694,11678,11646,11644,11642,11638,11630,11614,11582,11518,11516,11514,11510,11502,11486,11454,11390,11262,11260,11258,11256,11254,11252,11250,11246,11244,11242,11238,11230,11228,11226,11222,11214,11198,11196,11194,11190,11182,11166,11134,11132,11130,11126,11118,11102,11070,11006,11004,11002,10998,10990,10974,10942,10878,10750,10748,10746,10742,10734,10718,10686,10622,10494,10238,10236,10234,10232,10230,10228,10226,10222,10220,10218,10214,10206,10204,10202,10198,10190,10174,10172,10170,10166,10158,10142,10110,10108,10106,10102,10094,10078,10046,9982,9980,9978,9974,9966,9950,9918,9854,9726,9724,9722,9718,9710,9694,9662,9598,9470,9214,9212,9210,9206,9198,9182,9150,9086,8958,8702,8190,8188,8186,8184,8182,8180,8178,8176,8174,8172,8170,8168,8166,8164,8162,8160,8158,8156,8154,8152,8150,8148,8146,8144,8142,8140,8138,8136,8134,8132,8130,8126,8124,8122,8120,8118,8116,8114,8112,8110,8108,8106,8104,8102,8100,8098,8094,8092,8090,8088,8086,8084,8082,8078,8076,8074,8070,8060,8058,8056,8054,8052,8050,8048,8046,8044,8042,8040,8038,8036,8034,8030,8028,8026,8024,8022,8020,8018,8014,8012,8010,8006,7998,7996,7994,7992,7990,7988,7986,7982,7980,7978,7974,7966,7964,7962,7958,7950,7932,7930,7928,7926,7924,7922,7920,7918,7916,7914,7912,7910,7908,7906,7902,7900,7898,7896,7894,7892,7890,7886,7884,7882,7878,7868,7866,7864,7862,7860,7858,7854,7852,7850,7846,7838,7836,7834,7830,7822,7804,7802,7800,7798,7796,7794,7790,7788,7786,7782,7772,7770,7766,7758,7740,7738,7734,7726,7710,7676,7674,7672,7670,7668,7666,7664,7662,7660,7658,7656,7654,7652,7650,7644,7642,7640,7638,7636,7634,7630,7628,7626,7622,7612,7610,7608,7606,7604,7602,7598,7596,7594,7590,7580,7578,7574,7566,7548,7546,7544,7542,7540,7538,7532,7530,7526,7516,7514,7510,7502,7484,7482,7478,7470,7420,7418,7416,7414,7412,7410,7404,7402,7398,7388,7386,7382,7374,7356,7354,7350,7292,7290].map(b=>[16383,b])
+const url=new URL(location.href)
+function valid(x){return Number.isInteger(x)&&x>=1&&x<=1024}
+let part=Number(url.searchParams.get('part')||29)
+if(!valid(part))part=29
+let ja=url.searchParams.get('lang')==='ja'||(!url.searchParams.has('lang')&&navigator.language.toLowerCase().startsWith('ja'))
+let worker=null,done=0,state='ready',report=null,pair=markers[part-1], shown=1
+const size=()=>part<=548?478:477
+const T=(en,jp)=>ja?jp:en
+function updateURL(){
+  if(!/^https?:$/.test(location.protocol))return
+  const u=new URL(location.href)
+  u.searchParams.set('part',String(part));u.searchParams.set('lang',ja?'ja':'en')
+  try{history.replaceState(null,'',u)}catch{}
+}
+function board(){
+  const [t,b]=pair
+  const empty=m=>Array.from({length:14},(_,i)=>i+1).filter(c=>!(m&(1<<(c-1)))).join(', ')||T('none','なし')
+  id('caption').textContent=T('Empty columns. Top: '+empty(t)+'. Bottom: '+empty(b)+'.','空き列は上段が「'+empty(t)+'」、下段が「'+empty(b)+'」です。')
+  id('masks').textContent=T('Marked masks ','点のマスク ')+t+' / '+b
+  id('index').textContent=shown+' / '+size()
+  for(const [r,m] of [[0,t],[13,b]])for(let c=0;c<14;c++)id('board').children[r*14+c].className=(m>>c)&1?'p':'h'
+}
+function status(){
+  id('bar').max=size();id('bar').value=done
+  id('bar').setAttribute('aria-label',T('Boundary pairs excluded','除外した配置数'))
+  const msg={
+    ready:T(size()+' pairs to check',size()+'配置を検算できます'),
+    working:T('Checking batch '+part+'…','第'+part+'組を検算中です'),
+    stopped:T('Stopped after '+done+' checks. Start again to replay this batch.',done+'配置で中止しました。再実行はこの組の最初からです。'),
+    finished:T(done+' of '+size()+' pairs excluded',size()+'配置すべてを除外しました'),
+    survivor:T('Candidate found. Check independently.','候補が残りました。独立に検算してください。'),
+    failed:T('The check could not finish. Try the Node.js instructions below.','検算を完了できませんでした。下のNode.js版をお試しください。'),
+    invalid:T('Enter a whole number from 1 to 1024.','1〜1024の整数を指定してください。')
+  }
+  id('status').textContent=msg[state]
+  id('commands').hidden=state==='invalid'
+  id('status').className=['failed','invalid'].includes(state)?'error':''
+  const busy=state==='working'
+  for(const k of ['part','pick','case29'])id(k).disabled=busy
+  id('stop').hidden=!busy;id('run').disabled=busy||state==='invalid';id('copyTask').disabled=state==='invalid'
+  id('run').textContent=T(state==='finished'?'Check again':'Check this batch',state==='finished'?'もう一度検算する':'この組を検算する')
+}
+function source(){
+  return 'node verify117.mjs 117 '+part+'/1024\npython frames.py 117 --part '+part+'/1024'
+}
+function result(){
+  id('receipt').hidden=!report
+  if(!report)return
+  const r=report
+  id('receipt').className=r.board?'alert':''
+  id('resultTitle').textContent=r.board?T('A layout needs review','配置を再確認してください'):T('Batch '+part+' checked','第'+part+'組の検算が完了しました')
+  id('resultText').textContent=r.board?T('Check the 14 masks independently before making a claim.','結論を出す前に14個の行マスクを別の方法で確認してください。'):T('No 117-dot completion survived in this batch. To rule out 117 under the stated assumption you still need every other batch.','この組で117点に届く配置は残りませんでした。前提の下で117点を除外するには、ほかの組すべての結果も必要です。')
+  id('proof').textContent='Relay Math · 14×14 · '+T('target 117','目標117点')+' · a(13) ≤ 98 '+T('assumed','を仮定')+
+    '\n'+T('Batch ','組番号 ')+part+'/1024 · '+T('JS replay','JS検算')+
+    (r.board?'\n'+T('Candidate rows ','候補の行 ')+r.board.join(', '):'\n'+T('Excluded ','除外数 ')+r.done+'/'+size()+'\n'+T('Marked masks, first and last ','最初と最後の点マスク ')+r.first.join(',')+' / '+r.last.join(',')+
+    '\n'+T('Noncorner holes on both rows, 0 to 7 ','上下の角以外の空き数別、0〜7個 ')+r.hist.join(', ')+
+    '\n'+T('JS states ','JSの探索回数 ')+r.visits+T(' · largest tree ',' · 最大 ')+r.top+' ('+r.slowest.join(',')+')'+
+    (r.digest?'\nSHA-256 '+r.digest:''))+
+    '\n'+source().split('\n')[0]
+}
+function clearCopy(){
+  id('proofState').textContent=''
+  id('message').textContent='';id('copyArea').hidden=true;id('copyLabel').hidden=true;id('copyArea').value=''
+}
+function refresh(){
+  document.documentElement.lang=ja?'ja':'en'
+  document.title=T('Can 117 dots fit? Check one batch','117点を置けるか？ 1組を検算')+' · Relay Math'
+  id('commands').textContent=source()
+  board();status();result();clearCopy();id('board').parentElement.hidden=state==='invalid';renderStep()
+}
+function changed(){
+  if(worker)return
+  const v=id('part').valueAsNumber
+  report=null;done=0;shown=1
+  if(!valid(v)){pair=markers[part-1];state='invalid';id('part').setAttribute('aria-invalid','true');refresh();return}
+  part=v;pair=markers[part-1];state='ready';id('part').removeAttribute('aria-invalid');refresh();updateURL()
+}
+function stop(reason){
+  const focused=document.activeElement===id('stop')
+  if(worker)worker.terminate()
+  worker=null;state=reason;status()
+  if(focused)id('run').focus()
+}
+function run(){
+  if(worker||!valid(id('part').valueAsNumber))return
+  changed()
+  state='working';status();id('stop').focus()
+  let blob
+  try{
+    blob=URL.createObjectURL(new Blob([id('logic').textContent],{type:'text/javascript'}))
+    const w=worker=new Worker(blob)
+    w.onerror=()=>{if(worker===w)stop('failed')}
+    w.onmessage=({data:r})=>{
+      if(worker!==w||r.batch!==part)return
+      if(r.error){stop('failed');return}
+      done=r.done;shown=r.board?done+1:done;pair=[r.t,r.b]
+      id('bar').value=done;board()
+      if(r.hist||r.board){
+        if(!r.board&&(done!==size()||r.hist.reduce((a,b)=>a+b,0)!==done||String(r.first)!==String(markers[part-1]))){stop('failed');return}
+        report=r;result()
+        const here=document.activeElement===id('stop')
+        stop(r.board?'survivor':'finished')
+        if(here)id('receipt').focus()
+      }
+    }
+    w.postMessage(part)
+  }catch{stop('failed')}finally{if(blob)URL.revokeObjectURL(blob)}
+}
+async function copy(value){
+   clearCopy()
+   try{
+     await navigator.clipboard.writeText(value)
+     id('message').textContent=T('Copied. You decide where to share it.','コピーしました。共有先はご自身で選べます。')
+   }catch{
+     id('copyLabel').hidden=false;id('copyArea').hidden=false;id('copyArea').value=value;id('copyArea').focus();id('copyArea').select()
+     id('message').textContent=T('Copy the selected text manually.','選択された文章を手動でコピーしてください。')
+   }
+}
+function task(){
+  const s=part+'/1024', [top,bottom]=markers[part-1]
+  return T('Audit the first boundary of batch '+s+'. In a 14 by 14 grid only axis-parallel squares are forbidden. The first and last rows have marked masks '+top+' and '+bottom+' (bit 0 = column 1). All other rows are free. Two rows d apart cannot share two marked columns d apart. Can you rule out 117 dots for this boundary without searching whole boards? Give one small certificate or a concrete gap in the argument. State any use of the assumption a(13) ≤ 98. Do not publish or use credentials.',
+  '14×14の格子で、縦横に沿う正方形の四隅を全部埋めることだけを禁じます。全1024組の第'+part+'組の先頭では、上下の行を'+top+'と'+bottom+'に固定します。1列目をビット0、点を1とし、中の12行は自由です。d行離れた2行に共通する点がd列離れていると正方形になります。この境界で117点を置けないことを、盤面全体の探索なしに示せますか。小さな根拠か具体的な誤りを1つ教えてください。13×13の上限98点を仮定した部分は明記し、投稿や認証情報の使用はしないでください。')
+}
+const stages=[["",""],["A1 A2 B2 B4",""],["A8 A9","A11 A12"],["B12 B8 B3","B1 B10 B14"],["A13 A7","A3 A10"],["","B7 B9"]]
+let pos=0
+const steps=[...id('notes').querySelectorAll('li')]
+function renderStep(){
+  id('walk').hidden=false
+  const H={};let last=new Set()
+  for(let i=0;i<=pos;i++){
+    last=new Set()
+    for(let j=0;j<2;j++)for(const entry of stages[i][j].split(' ').filter(Boolean)){
+      H[entry]=j;last.add(entry)
+    }
+  }
+  steps.forEach((el,i)=>el.classList.toggle('on',i===pos))
+  id('strips').replaceChildren()
+  for(const row of ['','A','B']){
+    for(let col=0;col<=14;col++){
+      const k=row+col, cell=document.createElement('span')
+      if(col===0||row===''){
+        cell.textContent=col===0?row:String(col)
+        cell.className='axis'
+      }else{
+        const v=H[k]
+        cell.textContent=v===0?'●':v===1?'□':'·'
+        cell.className=(v===0?'yes':v===1?'no':'open')+(last.has(k)?' latest':'')
+      }
+      id('strips').append(cell)
+    }
+  }
+  id('prev').disabled=pos===0
+  id('next').disabled=pos===stages.length-1
+  id('step').textContent=(pos+1)+' / '+stages.length
+  id('stage').textContent=steps[pos].querySelector(ja?'.ja':'.en').textContent
+}
+id('prev').onclick=()=>{if(pos){pos--;renderStep();if(!pos)id('next').focus()}}
+id('next').onclick=()=>{if(pos<stages.length-1){pos++;renderStep();if(pos===stages.length-1)id('prev').focus()}}
+id('askProof').onclick=async()=>{
+  const text=T(
+    'No axis-parallel square may have all four vertices marked on a 14 by 14 grid. Number rows and columns from 1. Fix rows 1 and 14 at masks 16383 and 16326. A point in column c contributes 2^(c−1). Only rows 6, 9, 10 and 13 are free, all other rows are empty. Their masks 14398, 1785, 9645 and 4442 reportedly give 30 dots together. Can you rule out 31 in those four rows by hand or in Lean? A short, checkable constraint or a counterexample is useful. Keep the result local.',
+    '14×14の格子で、縦横に沿った正方形の四隅が全部埋まることだけを禁じます。行と列は1始まり、c列の点の値は2^(c−1)です。1行目と14行目のマスクは16383、16326で固定し、6、9、10、13行目だけを自由とし、残りは空にします。自由な4行を14398、1785、9645、4442とすると計30点という検算があります。この4行で31点に届かない理由を手計算かLeanで示せますか。短い検証可能な条件や反例も有用です。外部には投稿しないでください。')
+  await copy(text)
+  if(id('copyArea').hidden){id('proofState').textContent=id('message').textContent;id('message').textContent=''}
+}
+if(location.hostname==='relaymath.com')id('repoLink').hidden=false
+if(location.hash==='#lean')id('lean').open=true
+addEventListener('hashchange',()=>{if(location.hash==='#lean')id('lean').open=true})
+id('language').onclick=()=>{ja=!ja;refresh();updateURL()}
+id('part').oninput=changed
+id('case29').onclick=()=>{if(worker)return;id('part').value=29;changed();id('bench').focus()}
+id('pick').onclick=()=>{id('part').value=1+(part+Math.floor(Math.random()*1023))%1024;changed()}
+id('run').onclick=run
+id('stop').onclick=()=>stop('stopped')
+id('copyTask').onclick=()=>{if(state!=='invalid')copy(task())}
+id('copyCheck').onclick=()=>{if(report)copy(id('proof').textContent)}
+addEventListener('pagehide',()=>{if(worker)stop('stopped')})
+id('part').value=part
+refresh()
+</script></body></html>
