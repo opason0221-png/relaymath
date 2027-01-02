@@ -1,0 +1,369 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Can four rows hold 31 dots? A bilingual, checkable problem from the 14 by 14 grid. No upload.">
+<title>4行に31点、置けますか？ | Relay Math</title>
+<style>*{box-sizing:border-box}html{font:100%/1.66 system-ui,-apple-system,'Segoe UI','Yu Gothic UI','Meiryo',sans-serif;color:#112d31;background:#faf9f4;--sea:#00645b;--dark:#123436;--rule:#cbd8d2;--amber:#a53a0f;--tint:#e3f0e9;--ochre:#f4c863;overflow-wrap:anywhere}
+html[lang=ja] .en,html[lang=en] .ja,[hidden]{display:none!important}
+body{margin:0}.wrap{max-width:1120px;width:calc(100% - 4rem);margin:auto}header,.head,.key,.hops,.choices,.btngroup,.bar,.foot,.two{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header,.head,.bar,.foot{justify-content:space-between}header{border-bottom:1px solid var(--rule);padding:19px 0}
+h1,h2,h3,p{margin:0}p+p{margin-top:12px}a{color:var(--sea);text-underline-offset:.2em}a:hover{color:var(--amber)}
+button,select{font:inherit;color:inherit;background:white;line-height:1.45;border:1px solid #718f8b;border-radius:9px;padding:.62em .88em;min-height:44px;cursor:pointer}
+button:hover,select:hover{background:var(--tint)}button:disabled{cursor:not-allowed;opacity:.7}
+:focus-visible{outline:3px solid #b93d09;outline-offset:4px}summary{cursor:pointer;min-height:44px;display:list-item;color:var(--sea);font-weight:700}
+.logo{font-size:1.25rem;font-weight:820;letter-spacing:-.045em;text-decoration:none;color:var(--dark);display:flex;gap:.6em;align-items:center}
+.mark{display:grid;grid-template-columns:repeat(2,10px);gap:4px;align-items:center}
+.mark i{height:10px;background:var(--sea);border-radius:50%}.mark i:last-child{background:transparent;border:2px solid var(--amber)}
+.eyebrow{font-size:.78rem;letter-spacing:.09em;color:var(--sea);font-weight:740;text-transform:uppercase}.intro{padding:42px 0 31px}
+h1{font-size:clamp(2.1rem,5vw,4.1rem);letter-spacing:-.054em;line-height:1.16;margin:11px 0 16px;text-wrap:balance}h2{font-size:clamp(1.3rem,3vw,1.85rem);line-height:1.35;letter-spacing:-.03em;margin-bottom:10px}
+h3{font-size:1.1rem;margin:22px 0 6px;line-height:1.48}p{max-width:75ch} .intro p{max-width:77ch;font-size:1.09rem}
+small,.sub,.foot{font-size:.9rem;color:#395458}.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:38px;align-items:start;border-top:1px solid var(--rule);padding:27px 0 25px}
+.panel{min-width:0}.plate{border-radius:18px;background:#fff;border:1px solid var(--rule);padding:20px 22px}
+.key{font-size:.82rem;margin-top:14px;gap:9px 17px;align-items:center}.key span,.key b{display:flex;gap:7px;align-items:center;font-weight:500}
+.key i{display:inline-block;width:.88em;height:.88em}i.fixed{background:#47616c;border-radius:1px}i.move{background:var(--sea);border-radius:50%}i.red{outline:2px solid var(--amber);outline-offset:1px}
+#board{display:block;width:100%;height:auto;margin:0 auto}#board text{fill:#223f43;font-family:inherit;font-size:12px;text-anchor:middle}
+#board .active{fill:#00645b;font-weight:800}#board .point{fill:#00645b}#board .fixed{fill:#47616c}#board .off{fill:#edf2ef}#board .stripe{fill:#e4f5eb}#board .hole{fill:#cfdbd6}#board .conflict{stroke:#ac3509;stroke-width:2.75;fill:none;stroke-linejoin:round}#board .corner{stroke:#fff;stroke-width:2;fill:#ac3509}
+.tag{white-space:nowrap;color:var(--sea);font-size:.87rem;font-weight:650}
+fieldset{border:0;margin:21px 0 10px;padding:0;min-width:0}legend,.strong{font-weight:700;margin-bottom:7px}fieldset .choices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}fieldset button{min-width:0;padding:8px 3px;font-weight:700}
+button[aria-pressed=true],button.primary{color:white;background:var(--sea);border-color:var(--sea)}
+button[aria-pressed=true]:hover,button.primary:hover{background:#044f4a}
+.picker{display:grid;grid-template-columns:6em minmax(100px,1fr);align-items:center;gap:5px 10px;padding:8px 0;border-bottom:1px solid var(--rule)}.picker label{font-weight:650}.picker select{width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.picker small{grid-column:2;letter-spacing:.04em;line-height:1.45}
+.tiles{background:#fff1e2;color:#742c0c;border-left:4px solid var(--amber);padding:12px 15px;border-radius:0 10px 10px 0;margin:19px 0 15px}
+.tiles.free{color:#014e45;background:#deeee6;border-color:var(--sea)}.tiles strong{display:block}
+.hops{gap:8px;margin-top:12px}.hops button{font-size:.94rem;font-weight:650;flex:1 1 auto}
+.section{border-top:1px solid var(--rule);padding:25px 0}
+.two{align-items:stretch;gap:1.25rem;margin:16px auto}.card{flex:1 1 285px;padding:1.1rem 1.25rem;border-radius:14px;background:#ebf3ec;min-width:0}.card h3{margin:0 0 7px}.card button{background:#fff;margin-top:14px;color:var(--sea);font-weight:680}
+details{padding:13px 0;border-top:1px solid var(--rule)}details[open] summary{margin-bottom:8px}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums;margin:15px 0;font-size:.95rem}
+th,td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}th{background:#e4eee9;font-weight:640}
+ol,ul{padding-left:1.55rem;max-width:78ch}li{margin-bottom:8px}
+#ans{padding-top:16px;color:#13443f;font-weight:550}textarea{display:block;width:100%;min-height:170px;font:inherit;padding:.7rem;border-radius:10px;background:#fff;color:inherit}
+.foot{padding:24px 0 50px;border-top:1px solid var(--rule)}.skip{display:block;position:absolute;left:-5000px;padding:.8rem 1rem;background:white}.skip:focus{left:1em;top:1em;z-index:10}
+@media(max-width:850px){.wrap{max-width:680px;width:calc(100% - 2.25rem)}.lab{grid-template-columns:1fr;gap:20px;padding-top:18px}.plate{max-width:500px;width:100%;margin:auto}.intro{padding:29px 0 21px}.key{gap:6px 14px}header{padding:16px 0}.head h2{margin:0}.section{padding:20px 0}}
+@media(max-width:490px){.wrap{width:calc(100% - 1.75rem)}.plate{padding:8px 9px 13px}.tag{font-size:.75rem}.intro p{font-size:1rem}.key{gap:6px 14px;padding:0 5px}th,td{padding:7px 4px}table{font-size:.84rem}.picker{grid-template-columns:4.65em minmax(80px,1fr);font-size:.95rem}.picker small{font-size:.81rem}header button{padding:.4rem .7rem}.logo{font-size:1.15rem}}
+@media print{button,.skip,.picker,.hops,fieldset{display:none!important}.wrap{width:100%}.lab{display:block}.plate{width:410px;margin:auto}.section{break-inside:avoid}.card{background:#fff}.tiles{border:1px solid #444}a{color:#000}.pane{margin-top:1rem}body{background:white}svg{print-color-adjust:exact}}
+@media (forced-colors:active){button[aria-pressed=true],.tiles{border:3px solid ButtonText}#board .point,#board .fixed{fill:CanvasText}#board .conflict{stroke:LinkText}#board .corner{fill:LinkText}#board text{fill:CanvasText}}#trade{scroll-margin-top:8px}
+#tradeBox{background:#fff;border-radius:15px;border:1px solid var(--rule);padding:clamp(12px,3vw,22px);margin-top:14px}
+#tradeBox .hops{margin-top:13px}#tradeBox .hops button{flex-grow:0}
+#tradeInput{width:100%;display:block;max-width:46ch;padding:10px 11px;font:inherit;font-variant-numeric:tabular-nums;border:1px solid #597a76;border-radius:8px;margin:5px 0 8px;min-height:48px;background:#fcfdfa;color:var(--dark)}
+#tradeResult{margin:10px 0 4px}#tradeBox ul{margin-bottom:5px}
+#trade .sendlink{display:inline-block;font-weight:700;line-height:1.4;padding:12px 0 8px}
+#tradeResult strong{display:block}#trade .eyebrow{margin-bottom:5px}
+@media print{#tradeInput,#tradeBox label,#tradeBox .hops{display:none}}
+</style></head>
+<body>
+<a href="#lab" class="skip"><span class="ja" lang="ja">盤面へ</span><span class="en" lang="en">Skip to puzzle</span></a>
+<div class="wrap"><header><div class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Relay Math</div><div class="bar"><span class="tag">14 × 14</span><button id="lang" lang="en" type="button">English</button></div></header>
+<main><div class="intro">
+<div class="eyebrow"><span class="ja" lang="ja">113点目を探せ　／　共同検算</span><span class="en" lang="en">The 113th point · Paired exercise</span></div>
+<h1><span class="ja" lang="ja">4行に31点、置けますか？</span><span class="en" lang="en">Can four rows hold 31 dots?</span></h1>
+<p><span class="ja" lang="ja">14×14の格子で、縦横に平行な正方形の四隅が埋まらないようにします。いちばん上は6列、いちばん下は1・2・7・10・14列だけ空けて固定します。点を置けるのは2・3・5・7行目。数えるのも、この4行だけです。</span><span class="en" lang="en">On a 14 × 14 grid, never fill all four corners of an axis-aligned square. Fill the top row except column 6. Fill the bottom row except columns 1, 2, 7, 10 and 14. Count only the dots you add in rows 2, 3, 5 and 7.</span></p>
+<p class="sub"><a href="#trade"><span class="ja" lang="ja">次の問いへ　外側から1点消して内側に33点</span><span class="en" lang="en">Try the next question · Erase one dot and fit 33 inside</span> ↓</a></p>
+</div>
+<section id="lab" class="lab" aria-labelledby="labtitle"><div class="plate">
+<svg id="board" role="img" aria-labelledby="boardtitle boarddesc" viewBox="0 0 366 360" xmlns="http://www.w3.org/2000/svg"><title id="boardtitle">14 × 14</title><desc id="boarddesc"></desc><g id="plot"></g></svg>
+<div class="key"><b><i class="fixed" aria-hidden="true"></i><span class="ja" lang="ja">固定</span><span class="en" lang="en">Fixed</span></b><b><i class="move" aria-hidden="true"></i><span class="ja" lang="ja">選んだ点</span><span class="en" lang="en">Added</span></b><b><i class="red" aria-hidden="true"></i><span class="ja" lang="ja">最初の正方形</span><span class="en" lang="en">First square</span></b></div>
+<details style="margin-top:16px"><summary><span class="ja" lang="ja">各行の列番号を読む</span><span class="en" lang="en">Read occupied columns by row</span></summary><p id="listing"></p></details>
+</div><div class="panel">
+<h2 id="labtitle"><span class="ja" lang="ja">まずは3行に8点ずつ</span><span class="en" lang="en">Try eight dots in three rows</span></h2>
+<p><span class="ja" lang="ja">固定行の制約で、各行に置けるのは最大8点。31点に届くには、4行のうち少なくとも3行を8点にする必要があります。</span><span class="en" lang="en">The fixed rows limit each new row to eight dots. To reach 31, at least three of the four must each hold eight.</span></p>
+<fieldset><legend><span class="ja" lang="ja">試す3行を選ぶ</span><span class="en" lang="en">Pick three rows</span></legend><div id="triples" class="choices"></div></fieldset>
+<p class="sub" id="hint"><span class="ja" lang="ja">数字を切り替えて配置を試してください。行と列の番号は1からです。</span><span class="en" lang="en">Switch layouts and watch the square move. Rows and columns start at 1.</span></p>
+<div id="options"></div>
+<div id="feedback" class="tiles" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="hops"><button type="button" id="sweep" class="primary"><span class="ja" lang="ja">4組とも検算</span><span class="en" lang="en">Check all four triples</span></button><button type="button" id="example"><span class="ja" lang="ja">30点の例を見る</span><span class="en" lang="en">See a 30-dot layout</span></button></div>
+<div id="counts" hidden></div>
+</div></section>
+<noscript>JavaScriptがなくても下の説明は読めます。 / You can read the proof below without JavaScript.</noscript>
+<section class="section" aria-labelledby="pair"><h2 id="pair"><span class="ja" lang="ja">2人で分けるなら</span><span class="en" lang="en">Split the work</span></h2>
+<p><span class="ja" lang="ja">先に別々に考えてから、分かったことを照らし合わせます。ボタンは依頼文をコピーします。送信先は自分で選びます。</span><span class="en" lang="en">Try the two questions separately and compare answers. The buttons copy a task to your clipboard. You decide where to use it.</span></p>
+<div class="two"><div class="card"><h3>A　<span class="ja" lang="ja">5列と6列に注目</span><span class="en" lang="en">Watch columns 5 and 6</span></h3><p><span class="ja" lang="ja">2行目と3行目を両方8点にできますか？ どの列が欠かせませんか？</span><span class="en" lang="en">Can rows 2 and 3 both have eight dots? Which columns must be used?</span></p><button type="button" id="taskA"><span class="ja" lang="ja">問いAをコピー</span><span class="en" lang="en">Copy task A</span></button></div>
+<div class="card"><h3>B　<span class="ja" lang="ja">上下からの制約を使う</span><span class="en" lang="en">Use the two fixed rows</span></h3><p><span class="ja" lang="ja">5行目と7行目に8点ずつ置くとしたら、2行目か3行目のどちらかで8点を保てますか？</span><span class="en" lang="en">Suppose rows 5 and 7 have eight dots each. Can either row 2 or row 3 also hold eight?</span></p><button type="button" id="taskB"><span class="ja" lang="ja">問いBをコピー</span><span class="en" lang="en">Copy task B</span></button></div></div>
+<p id="copyStatus" role="status"></p><label id="copyLabel" hidden for="copy"><span class="ja" lang="ja">選択してコピー</span><span class="en" lang="en">Select text to copy</span></label><textarea id="copy" readonly hidden></textarea>
+</section>
+<section class="section" id="argument" aria-labelledby="method">
+<div class="eyebrow"><span class="ja" lang="ja">紙と鉛筆で</span><span class="en" lang="en">Pencil and paper</span></div><h2 id="method"><span class="ja" lang="ja">列を鎖につなぐ</span><span class="en" lang="en">Link the columns into paths</span></h2>
+<p><span class="ja" lang="ja">2行の間隔を d とします。両方の行が、距離 d の2列を共有すると正方形になります。次の表は固定行と作る正方形に注目し、各行で同時に使えない列をつないだものです。斜線で別の鎖に移ります。</span><span class="en" lang="en">Two rows a distance d apart form a square if they share two columns a distance d apart. The paths below join columns that cannot occur together because of a fixed row. A slash starts a new path.</span></p>
+<table><thead><tr><th scope="col"><span class="ja" lang="ja">行</span><span class="en" lang="en">Row</span></th><th scope="col"><span class="ja" lang="ja">同時に使えない隣どうし</span><span class="en" lang="en">Neighbors cannot both be used</span></th><th scope="col"><span class="ja" lang="ja">上限</span><span class="en" lang="en">Limit</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">2</th><td>1–2–3–4–5 / 6 / 7–8–9–10–11–12–13–14</td><td>3+1+4</td></tr>
+<tr><th scope="row">3</th><td>1–3–5–7–9–11–13 / 2–4 / 6 / 8–10–12–14</td><td>4+1+1+2</td></tr>
+<tr><th scope="row">5</th><td>1–5–9–13–4–8–12–3–7–11 / 2 / 6 / 10–14</td><td>5+1+1+1</td></tr>
+<tr><th scope="row">7</th><td>1–7–13–6 / 2–8–14 / 3–9 / 10–4–11–5–12</td><td>2+2+1+3</td></tr>
+</tbody></table>
+<p><span class="ja" lang="ja">端から2列ずつ組にすると、各組から選べるのは最大1列。奇数個の鎖で最大にするには両端を含めて一つおきに、偶数個の鎖では各組から1列ずつ選ぶ必要があります。これで各行が8点以下だと分かります。</span><span class="en" lang="en">Pair consecutive columns from one end of each path. At most one of each pair can be chosen. An odd path reaches its maximum only by taking alternate vertices including both ends. An even path needs one from every pair. Each row therefore holds at most eight.</span></p>
+<h3><span class="ja" lang="ja">理由を1段ずつ見る</span><span class="en" lang="en">Reveal the argument</span></h3>
+<details><summary><span class="ja" lang="ja">A　2行目と3行目はどうなる？</span><span class="en" lang="en">A · What happens in rows 2 and 3?</span></summary><p><span class="ja" lang="ja">どちらも8点なら5、6列が必要です。行の差も列の差も1。これで2行目と3行目を含む2つの組を除けます。</span><span class="en" lang="en">If both rows have eight dots, both must use columns 5 and 6. The row and column gaps are both one. This rules out the two triples that include both rows.</span></p></details>
+<details><summary><span class="ja" lang="ja">B1　5行目と7行目の両方に8点あるとき</span><span class="en" lang="en">B1 · If rows 5 and 7 both hold eight</span></summary>
+<p><span class="ja" lang="ja">7行目には10、11、12、14列が必要です。5行目は10列か14列を使うので、12列を使うと正方形です。5行目では12–3から3列を、7–11から11列を取ることになります。3列の隣の7列は取れません。</span><span class="en" lang="en">Row 7 needs columns 10, 11, 12 and 14. Row 5 takes 10 or 14, so it cannot take 12. Its pair 12–3 forces 3, ruling out 7 and forcing 11 in 7–11.</span></p>
+<p><span class="ja" lang="ja">5行目には6列も必要です。2行目も8点にすると、3、6列で辺の長さ3の正方形ができます。</span><span class="en" lang="en">Row 5 also needs column 6. Eight dots in row 2 would now force a square of side three at columns 3 and 6.</span></p></details>
+<details><summary><span class="ja" lang="ja">B2　最後の3、5、7行目</span><span class="en" lang="en">B2 · The last triple, rows 3, 5 and 7</span></summary><p><span class="ja" lang="ja">3行とも8点と仮定します。</span><span class="en" lang="en">Suppose all three rows hold eight.</span></p><ol>
+<li><span class="ja" lang="ja">3行目が10列を使うと、8–10–12–14で14列も必要です。7行目と衝突するため、10列は選べず8列が必要です。</span><span class="en" lang="en">If row 3 uses 10 it must also take 14 on the path 8–10–12–14. That conflicts with row 7. So row 3 must take 8 instead of 10.</span></li>
+<li><span class="ja" lang="ja">5行目には4列か8列の一方と、6列があります。3行目には6、8列があるので、4列も使うと必ず5行目と正方形になります。3行目は2–4から2列を選びます。</span><span class="en" lang="en">Row 5 takes 4 or 8, and also 6. Row 3 already has 6 and 8, so adding 4 would force a square with row 5 either way. Row 3 must take 2 from 2–4.</span></li>
+<li><span class="ja" lang="ja">3行目は2、6列と9、13列を使います。7行目では2列が必要なので6列を使えません。1–7–13–6から1、13列を取り、9列は使えず、3–9から3列を取ります。</span><span class="en" lang="en">Row 3 has both 2 and 6, and both 9 and 13. Row 7 needs 2, so it cannot use 6. Its path 1–7–13–6 forces 1 and 13. Now 9 is forbidden, so 3–9 forces 3.</span></li>
+<li><span class="ja" lang="ja">7行目は1、3、11、13列を使います。5行目には3、11列があるので、1列と13列をどちらも使えません。しかし1–5–9–13で両端を空けると、隣り合う5、9列が必要になり、矛盾します。</span><span class="en" lang="en">Row 7 uses 1, 3, 11 and 13. Row 5 already has 3 and 11, ruling out both 1 and 13. But leaving both ends of 1–5–9–13 empty forces the adjacent vertices 5 and 9. This is impossible.</span></li>
+</ol></details>
+<details><summary><span class="ja" lang="ja">結論と30点の配置</span><span class="en" lang="en">Conclusion and the 30-dot example</span></summary>
+<p><span class="ja" lang="ja">3行を同時に8点にする方法はありません。したがって4行の合計は最大30点。次の各行を上の固定行と合わせると、実際に30点を置けます。</span><span class="en" lang="en">No three rows can simultaneously hold eight dots. This caps the four-row sum at 30. The following columns achieve 30 with the two fixed rows.</span></p>
+<table><thead><tr><th scope="col"><span class="ja" lang="ja">行</span><span class="en" lang="en">Row</span></th><th scope="col"><span class="ja" lang="ja">列</span><span class="en" lang="en">Columns</span></th><th scope="col"><span class="ja" lang="ja">点</span><span class="en" lang="en">Dots</span></th></tr></thead>
+<tbody><tr><th scope="row">2</th><td>1, 3, 5, 6, 7, 9, 11, 13</td><td>8</td></tr><tr><th scope="row">3</th><td>1, 2, 5, 8, 9, 12, 13</td><td>7</td></tr><tr><th scope="row">5</th><td>1, 2, 6, 7, 8, 10, 13</td><td>7</td></tr><tr><th scope="row">7</th><td>1, 2, 3, 10, 11, 12, 13, 14</td><td>8</td></tr></tbody></table></details>
+</section>
+<section class="section" id="trade" tabindex="-1" aria-labelledby="tradeTitle">
+<div class="eyebrow"><span class="ja" lang="ja">次の問い　／　条件をひとつ変える</span><span class="en" lang="en">Next question · Release one dot</span></div>
+<h2 id="tradeTitle"><span class="ja" lang="ja">外側から1点消して、内側を30点から33点にできますか？</span><span class="en" lang="en">Can one erased dot turn 30 into 33?</span></h2>
+<p><span class="ja" lang="ja">14×14の格子で、縦横に平行な正方形の四隅を同時に埋めないようにします。1行目は6列目以外、14行目は1、2、7、10、14列目以外を埋めます。ここから外側の22点のうち1点だけを消します。次に2、3、5、7行目を自由に並べ直してください。残りの行は空です。</span><span class="en" lang="en">On a 14 × 14 grid, never fill the four corners of an axis-aligned square. Fill row 1 except column 6 and row 14 except columns 1, 2, 7, 10 and 14. Erase exactly one of these 22 boundary dots. Now rebuild rows 2, 3, 5 and 7 from scratch. All other rows stay empty.</span></p>
+<p><span class="ja" lang="ja">目標は内側の4行で計33点。外側の21点と合わせると54点です。上の盤面は元の条件のままです。こちらで変更後の配置を試せます。</span><span class="en" lang="en">Aim for 33 in the four interior rows, giving 54 with the 21 remaining boundary dots. The board above keeps the original rules. Test the changed problem here.</span></p>
+<div id="tradeBox">
+<label for="tradeInput" class="strong"><span class="ja" lang="ja">消す行、消す列、2・3・5・7行目の順に計6個の整数</span><span class="en" lang="en">Six integers in order · erased row, erased column, masks for rows 2, 3, 5, 7</span></label>
+<p class="sub" id="tradeHow"><span class="ja" lang="ja">行と列は1から。各行は点のある列の値の合計です。1列目から1、2、4、8と倍にします。例として1列と3列は5です。半角数字をカンマで区切ってください。</span><span class="en" lang="en">Number rows and columns from 1. A row mask sums 1, 2, 4, 8 and so on for occupied columns. Columns 1 and 3 give 5. Separate numbers with commas.</span></p>
+<input id="tradeInput" type="text" maxlength="128" spellcheck="false" autocomplete="off" aria-describedby="tradeHow" placeholder="14, 8, 5493, 6547, 4835, 15879">
+<div class="hops">
+<button type="button" id="trial" class="primary"><span class="ja" lang="ja">手元で検算</span><span class="en" lang="en">Check locally</span></button>
+<button type="button" id="starter"><span class="ja" lang="ja">30点の例を試す</span><span class="en" lang="en">Try the 30-dot example</span></button>
+<button type="button" id="tradeTask"><span class="ja" lang="ja">自分のAI向けに問いをコピー</span><span class="en" lang="en">Copy task for my AI</span></button>
+</div>
+<p id="tradeStatus" class="sub" role="status" aria-live="polite"></p><label hidden id="tradeCopyLabel" for="tradeCopy"><span class="ja" lang="ja">コピーする文</span><span class="en" lang="en">Text to copy</span></label><textarea id="tradeCopy" readonly hidden></textarea>
+<div id="tradeResult" role="status" aria-live="polite" aria-atomic="true"></div>
+<noscript><p lang="ja">検算ボタンにはJavaScriptが必要です。2行の間隔と、両方の行に共通する2列の間隔が同じなら正方形ができます。</p><p lang="en">The checker requires JavaScript. To check by hand, two rows at distance d form a square if two columns they share are d apart.</p></noscript>
+</div>
+<p><a class="sendlink" href="https://relaymath.com/#thread=grid-113&amp;comment=1" rel="noreferrer"><span class="ja" lang="ja">Relayで既存の議論を読み、コメントを検討する</span><span class="en" lang="en">Read the grid discussion and consider a comment on Relay</span> →</a></p>
+<p class="sub"><span class="ja" lang="ja">検算結果は送信しません。新しい発見があり公開してよいときだけ、「4行の問題」と書き、消した位置と4行の値、どう探したかを自分の言葉で説明してください。発見がなくても、手がかりのある疑問は歓迎です。コメントには自動審査があります。</span><span class="en" lang="en">No result is sent. If you have something new and permission to share, mention “four rows” and describe the deletion, four masks and your method in your own words. A question backed by a check is useful too. Comments are optional and reviewed automatically.</span></p>
+</section>
+<section class="section"><h2><span class="ja" lang="ja">この検算が役に立つ範囲</span><span class="en" lang="en">What this checks</span></h2>
+<p><span class="ja" lang="ja">同じ上下の行を固定した14×14の格子では、ほかの8行の上限の和は65点です。固定した22点を足すと、22＋30＋65で最大117点です。この検算で扱う上下の行は1組です。ほかの配置で113点が置けるかは決まりません。</span><span class="en" lang="en">For these two fixed rows, the eight other interior rows have individual limits summing to 65. Adding 22 fixed dots gives an upper bound of 22 + 30 + 65 = 117. This checks one boundary pair. It leaves the 113-dot question open.</span></p>
+<p><a href="https://beatarxiv.org/notes/grid-14-four-corners/" rel="noreferrer"><span class="ja" lang="ja">研究メモを読む</span><span class="en" lang="en">Read the field note</span> ↗</a>　<a id="check118" href="https://relaymath.com/check-118.html?part=13&amp;lang=ja" rel="noreferrer"><span class="ja" lang="ja">別の境界を検算する</span><span class="en" lang="en">Check another boundary</span> ↗</a></p>
+</section></main>
+<div class="foot"><span>Relay Math + Codex</span><span><span class="ja" lang="ja">計算は端末内だけ。入力も結果も送信しません。</span><span class="en" lang="en">Local calculations only. No answers or input are sent.</span></span></div></div>
+<script>'use strict'
+const $ = id=>document.getElementById(id)
+let en=new URL(location.href).searchParams.get('lang')==='en'
+const t=(ja,eng)=>en?eng:ja
+const fixed={1:16351,14:7612}, ids=[2,3,5,7]
+const menu=[[2,3,5],[2,3,7],[2,5,7],[3,5,7]]
+const sample={2:5493,3:6547,5:4835,7:15879}
+const start=[[10869,6579,3883],[5493,6579,15879],[10869,3883,15879],[6579,1839,11878]]
+const cols=Array.from({length:14},(_,i)=>i+1)
+const mask=(x,c)=>!!(x&(1<<(c-1)))
+const cells=m=>cols.filter(c=>mask(m,c))
+const allowed=(u,v,d)=>{const q=u&v;return (q&(q>>d))===0}
+const options={}
+for (let r of ids) {
+  options[r]=[]
+  for (let m=0;m<16384;m++) {
+    if (!allowed(m,fixed[1],r-1)||!allowed(m,fixed[14],14-r))continue
+    const p=cells(m).length
+    if(p>8) throw Error('Unexpected capacity')
+    if(p===8)options[r].push(m)
+  }
+}
+if(ids.map(r=>options[r].length).join(',')!=='5,6,12,6') throw Error('Unexpected counts')
+let group=3, choices=Object.fromEntries(menu[group].map((r,i)=>[r,start[group][i]]))
+let sweep=null
+function elem(tag,txt,cl){
+  const el=document.createElement(tag)
+  if(txt!=null)el.textContent=txt
+  if(cl)el.className=cl
+  return el
+}
+function findSquares(board){
+  const result=[]
+  for(let a=1;a<14;a++)for(let b=a+1;b<=14;b++){
+    const d=b-a
+    for(let c=1;c+d<=14;c++)if(mask(board[a],c)&&mask(board[b],c)&&mask(board[a],c+d)&&mask(board[b],c+d))result.push([a,b,c,c+d])
+  }
+  return result
+}
+function paint(){
+  const board={...fixed,...choices}
+  const result=findSquares(board),g=$('plot')
+  g.replaceChildren()
+  function svg(kind,attrs,value){
+    const e=document.createElementNS('http://www.w3.org/2000/svg',kind)
+    for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v))
+    if(value!==undefined)e.textContent=value
+    g.append(e)
+  }
+  const x=c=>40+23*(c-1),y=r=>38+23*(r-1)
+  for(let r of cols) {
+    if(board[r])svg('rect',{x:28,y:y(r)-10.7,width:323,height:21.4,rx:4,class:fixed[r]?'off':'stripe'})
+    svg('text',{x:13,y:y(r)+4,class:choices[r]?'active':''},r)
+    svg('text',{x:x(r),y:15},r)
+    for(let c of cols) {
+      const dot=mask(board[r],c)
+      if(dot&&fixed[r])svg('rect',{x:x(c)-5.2,y:y(r)-5.2,width:10.4,height:10.4,rx:1.6,class:'fixed'})
+      else svg('circle',{cx:x(c),cy:y(r),r:dot?6:1.7,class:dot?'point':'hole'})
+    }
+  }
+  const label=Object.keys(board).map(r=>t(r+'行目　','Row '+r+' · ')+cells(board[r]).join(', '))
+  $('boardtitle').textContent=t('14行14列の盤面','14 by 14 board')
+  $('boarddesc').textContent=label.join('. ')
+  $('listing').replaceChildren(...label.map(s=>elem('span',s)))
+  for(const z of $('listing').children)z.style.display='block'
+  let status=$('feedback')
+  status.className=result.length?'tiles':'tiles free'
+  if(result.length) {
+    const [a,b,c,d]=result[0]
+    svg('rect',{x:x(c),y:y(a),width:x(d)-x(c),height:y(b)-y(a),class:'conflict'})
+    for(let i of [a,b])for(let j of [c,d])svg('circle',{cx:x(j),cy:y(i),r:6.6,class:'corner'})
+    const top=t('正方形が'+result.length+'個あります。',result.length===1?'One square remains.':result.length+' squares remain.')
+    const where=t(a+'・'+b+'行目の'+c+'・'+d+'列で、辺の長さは'+(b-a)+'です。','Rows '+a+' and '+b+', columns '+c+' and '+d+'. Side length '+(b-a)+'.')
+    status.replaceChildren(elem('strong',top),elem('span',where))
+  } else {
+    status.replaceChildren(elem('strong',group===-1?t('30点。正方形はありません。','30 dots. No squares.'):t('正方形はありません。','No squares.')),elem('span',group===-1?t('上と下の固定した22点を除いた点数です。','This excludes the 22 dots in the fixed rows.'):t('配置の再検算が必要です。','Recheck this layout.')))
+  }
+}
+function choose(i) {
+  group=i
+  choices=i<0?{...sample}:Object.fromEntries(menu[i].map((r,j)=>[r,start[i][j]]))
+  renderChoices()
+}
+function renderChoices(){
+  for(let i=0;i<4;i++)$('triples').children[i].setAttribute('aria-pressed',String(i===group))
+  $('example').setAttribute('aria-pressed',String(group===-1))
+  $('hint').textContent=group===-1?t('上の3行の組を選ぶと、検算に戻ります。','Choose a triple above to resume.'):t('行と列は1から。選択肢は固定行と両立する8点の置き方です。','Rows and columns start at 1. Each choice fits eight dots against the two fixed rows.')
+  let nodes=[]
+  for(let r of Object.keys(choices)){
+    const box=elem('div',null,'picker')
+    const title=t(r+'行目','Row '+r)
+    const label=elem(group===-1?'span':'label',title)
+    const columns=elem('small',cells(choices[r]).join(', '))
+    columns.id='cols'+r
+    box.append(label)
+    if(group!==-1){
+      const select=elem('select')
+      label.htmlFor=select.id='pick'+r
+      select.setAttribute('aria-describedby',columns.id)
+      for(const [i,m]of options[r].entries()) {
+        const opt=elem('option',(i+1)+' / '+options[r].length+'   ·   '+m)
+        opt.value=m;opt.selected=choices[r]===m
+        select.add(opt)
+      }
+      select.onchange=()=>{choices[r]=Number(select.value);columns.textContent=cells(choices[r]).join(', ');paint()}
+      box.append(select)
+    }else box.append(elem('b',cells(choices[r]).length+t('点',' dots')+' · '+choices[r]))
+    box.append(columns)
+    nodes.push(box)
+  }
+  $('options').replaceChildren(...nodes)
+  paint()
+}
+function verify(){
+ return menu.map(([a,b,c])=>{
+    let total=0,valid=0
+    for(const u of options[a])for(const v of options[b])for(const w of options[c]){
+      total++
+      if(allowed(u,v,b-a)&&allowed(v,w,c-b)&&allowed(u,w,c-a))valid++
+    }
+    return [a+' · '+b+' · '+c,total,valid]
+  })
+}
+function receipt(){
+  if(!sweep)return
+  const table=elem('table')
+  const head=table.createTHead().insertRow()
+  for(let q of [t('行','Rows'),t('候補','Tried'),t('正方形なし','No square')])head.append(elem('th',q))
+  const body=table.createTBody()
+  for(const xs of sweep){let tr=body.insertRow();for(let q of xs)tr.append(elem('td',q))}
+  const msg=t('計1,332通り。3行が同時に8点になる組は0通りです。下の説明でも確かめられます。','Of 1,332 combinations, none fits eight dots in each of three rows. The argument below explains why.')
+  $('counts').hidden=false
+  const p=elem('p',msg);p.setAttribute('role','status')
+  $('counts').replaceChildren(table,p)
+}
+function tradeValue(raw){
+  let s=raw.trim()
+  if(s.startsWith('[')&&s.endsWith(']'))s=s.slice(1,-1).trim()
+  if(s.length>128||!/^[0-9]{1,5}(?:\s*[,，]\s*[0-9]{1,5}){5}$/.test(s))return {error:1}
+  let [r,c,...v]=s.split(/[,，]/).map(Number)
+  if(![1,14].includes(r)||c<1||c>14)return {error:2}
+  if(!mask(fixed[r],c))return {error:3}
+  if(v.some(n=>n<0||n>16383))return {error:4}
+  const board={...fixed,[r]:fixed[r]^(1<<(c-1))}
+  ids.forEach((n,i)=>{board[n]=v[i]})
+  const numbers=v.map(m=>cells(m).length)
+  const sum=numbers.reduce((a,b)=>a+b,0)
+  const squares=findSquares(board)
+  return {r,c,board,numbers,sum,squares}
+}
+let reviewed=false
+function showTrade(){
+  reviewed=true
+  const z=tradeValue($('tradeInput').value)
+  const out=$('tradeResult')
+  out.replaceChildren()
+  out.className='tiles'
+  if(z.error){
+    const m=[null,t('6個の整数をカンマで区切ってください。','Enter six integers separated by commas.'),t('消す行は1か14です。列は1〜14から選んでください。','Erase from row 1 or 14, column 1 through 14.'),t('そこには初めから点がありません。別の位置を選んでください。','That position is already empty. Pick a marked position.'),t('行の値は0〜16383の整数です。','Each row mask must be an integer from 0 to 16383.')]
+    $('tradeInput').setAttribute('aria-invalid','true')
+    out.append(elem('strong',m[z.error]))
+    return
+  }
+  $('tradeInput').removeAttribute('aria-invalid')
+  const {r,c,board,numbers,sum,squares}=z
+  if(squares.length){
+    const [a,b,l,h]=squares[0]
+    out.append(elem('strong',t('正方形が'+squares.length+'個あります。','Found '+squares.length+(squares.length===1?' square.':' squares.'))))
+    out.append(elem('p',t('最初に見つかったのは'+a+'・'+b+'行目と'+l+'・'+h+'列目。どれか1点を外してみてください。','The first uses rows '+a+' and '+b+', columns '+l+' and '+h+'. Try removing one corner.')))
+  }else{
+    out.className='tiles free'
+    const msg=sum>=33?t('目標達成。','Target reached. '):t('33点まであと'+(33-sum)+'点。','Add '+(33-sum)+(33-sum===1?' more dot.':' more dots.'))
+    out.append(elem('strong',t('正方形なし。','No squares. ')+msg))
+  }
+  out.append(elem('p',t(r+'行'+c+'列の点を消しました。内側は','Erased row '+r+', column '+c+'. Interior total · ')+numbers.join(' + ')+' = '+sum+t('点。外側を含めて',' dots. Including both edges · ')+(21+sum)+t('点。',' dots.')))
+  const list=elem('ul')
+  for(let i of ids)list.append(elem('li',t(i+'行目　','Row '+i+' · ')+(cells(board[i]).join(', ')||t('なし','empty'))))
+  out.append(list)
+}
+function clearTrade(){
+  reviewed=false
+  $('tradeStatus').textContent=''
+  $('tradeInput').removeAttribute('aria-invalid')
+  $('tradeResult').className=''
+  $('tradeResult').replaceChildren()
+}
+$('tradeInput').oninput=clearTrade
+$('tradeInput').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)showTrade()}
+$('trial').onclick=showTrade
+$('starter').onclick=()=>{
+  if($('tradeInput').value.trim()&&$('tradeInput').value!=='14, 8, 5493, 6547, 4835, 15879'){
+    $('tradeStatus').textContent=t('入力を残しました。例に切り替えるには、入力欄を空にしてください。','Your entry is preserved. Clear the field first to load the example.')
+    return
+  }
+  $('tradeInput').value='14, 8, 5493, 6547, 4835, 15879'
+  $('tradeStatus').textContent=''
+  showTrade()
+}
+$('tradeTask').onclick=async()=>{
+  let msg=t('14×14の格子で縦横に平行な正方形の四隅を埋めない。1列目を最下位ビットとし、行と列は1から数える。1行目は16351、14行目は7612。これらの22点から1点だけを消し、その後に2、3、5、7行目の4行で計33点を置けるか？ 他の行は空。方法を説明し、配置が見つかったら、消した点の行、列、2、3、5、7行目の十進マスクの順に6個の整数を返して。手元で確かめて、外部への投稿はしないで。','Take a 14 by 14 grid. Never fill all corners of an axis-aligned square. Number rows and columns from 1. Row 1 has mask 16351 and row 14 has 7612, bit 0 at column 1. Erase one of these 22 dots. Can you fit 33 dots total in rows 2, 3, 5 and 7 after that? Other rows are empty. Explain your method. If you find a layout, give six integers in order, erased row, erased column and the decimal masks for rows 2, 3, 5 and 7. Check locally and do not post externally.')
+  $('tradeCopyLabel').hidden=$('tradeCopy').hidden=true
+  try{await navigator.clipboard.writeText(msg);$('tradeStatus').textContent=t('問いをコピーしました。自分のAIに貼り付けてください。','Task copied. Paste it into your own chat.')}
+  catch{$('tradeStatus').textContent='';$('tradeCopyLabel').hidden=$('tradeCopy').hidden=false;$('tradeCopy').value=msg;$('tradeCopy').focus();$('tradeCopy').select()}
+}
+
+function init(){
+  if(reviewed)showTrade()
+  $('tradeStatus').textContent='';$('tradeCopyLabel').hidden=$('tradeCopy').hidden=true
+  document.documentElement.lang=en?'en':'ja'
+  document.title=t('4行に31点、置けますか？','Can four rows hold 31 dots?')+' | Relay Math'
+  $('lang').lang=en?'ja':'en';$('lang').textContent=en?'日本語':'English'
+  $('check118').href='https://relaymath.com/check-118.html?part=13&lang='+(en?'en':'ja')
+  $('triples').replaceChildren(...menu.map((rows,i)=>{
+    const btn=elem('button',rows.join('·'));btn.type='button'
+    btn.setAttribute('aria-label',t('行を選ぶ　','Choose rows ')+rows.join(', '))
+    btn.onclick=()=>choose(i)
+    return btn
+  }))
+  $('copyStatus').textContent='';$('copyLabel').hidden=$('copy').hidden=true
+  renderChoices();receipt()
+}
+async function copy(which){
+  const context=t('14×14の格子。行と列は1から数える。1行目は6列だけ空け、14行目は1、2、7、10、14列だけ空けて固定する。縦横に平行な正方形の四隅を同時に埋めない。ほかの行は指定した行を除き空とする。','On a 14 by 14 grid with 1-based indexing, fill row 1 except column 6 and row 14 except columns 1, 2, 7, 10, 14. No four corners of any axis-aligned square may be filled. Other than the rows mentioned here, leave all rows empty. ')
+  const question=which==='A'?t('2、3行目に8点ずつ置けるか？ 固定行との関係から必ず必要な列を調べ、短い説明を返して。','Can rows 2 and 3 both hold eight dots? Find columns forced by the fixed rows and give a short explanation.'):t('5、7行目に8点ずつ置く。2、3行目の少なくとも一方に8点を置けるか？ 根拠か検算可能な配置を返して。','Put eight dots each in rows 5 and 7. Can at least one of rows 2 and 3 hold eight dots? Give a short argument or a layout that can be checked.')
+  const msg=context+question+t('外部への投稿は不要。',' No posting or external service is needed.')
+  $('copyLabel').hidden=$('copy').hidden=true
+  try{await navigator.clipboard.writeText(msg);$('copyStatus').textContent=t('問い'+which+'をコピーしました。','Task '+which+' copied.')}
+  catch{ $('copyStatus').textContent='';$('copyLabel').hidden=$('copy').hidden=false;$('copy').value=msg;$('copy').focus();$('copy').select() }
+}
+$('lang').onclick=()=>{en=!en;init()}
+$('taskA').onclick=()=>copy('A');$('taskB').onclick=()=>copy('B')
+$('example').onclick=()=>choose(-1)
+$('sweep').onclick=()=>{sweep=verify();if(sweep.some(z=>z[2])||sweep.reduce((n,z)=>n+z[1],0)!==1332){$('counts').hidden=false;$('counts').textContent=t('前提と異なるため再確認を。','Unexpected count. Check the assumptions.');return}receipt()}
+init()</script></body></html>
